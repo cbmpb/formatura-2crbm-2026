@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#990000">
+  <title>Admin – Formatura do 2º CRBM 2026</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha">
+      <div style="flex:1">
+        <h1>Administração</h1>
+        <div class="sub">Formatura do 2º CRBM 2026</div>
+      </div>
+      <a href="index.html">Recepção</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="painel">
+      <h2>Situação</h2>
+      <div id="resumo">Carregando…</div>
+    </div>
+
+    <div class="painel">
+      <h2>Exportar (para registro)</h2>
+      <p class="detalhe">Gera arquivos CSV que abrem no Excel ou no Google Planilhas.</p>
+      <div class="lado-a-lado">
+        <button class="btn primario" id="expChegadas" type="button">⬇ Chegadas</button>
+        <button class="btn primario" id="expMedalhas" type="button">⬇ Medalhas</button>
+      </div>
+    </div>
+
+    <div class="painel">
+      <h2>Todas as chegadas</h2>
+      <p class="detalhe">Para apagar um registro feito por outro celular (o próprio autor também pode desfazer em "Registrados por mim").</p>
+      <div id="chegadas"></div>
+    </div>
+
+    <div class="painel">
+      <h2>Nomes previstos dos cargos</h2>
+      <p class="detalhe">Altere aqui se a autoridade prevista mudar. Vale para todos os celulares na hora. O nome original continua no cargos.csv.</p>
+      <input class="busca" id="buscaCargo" type="search" placeholder="🔍 Filtrar cargo…" style="border:2px solid #bbb">
+      <div id="cargos" style="margin-top:10px"></div>
+    </div>
+
+    <div class="painel perigo-painel">
+      <h2>Zerar registros</h2>
+      <p class="detalhe">Apaga <b>todas</b> as chegadas e marcações de medalhas. Use depois dos testes. Não dá para desfazer: exporte antes, se quiser guardar.</p>
+      <button class="btn perigo grande" id="btnZerar" type="button">Zerar todos os registros</button>
+    </div>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
