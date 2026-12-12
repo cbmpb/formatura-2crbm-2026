@@ -1,0 +1,79 @@
+/* Página de impressão (A4) */
+@page { size: A4; margin: 12mm 12mm; }
+* { box-sizing: border-box; }
+body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #000; margin: 0; background: #ddd; }
+#conteudo { background: #fff; max-width: 210mm; margin: 0 auto; padding: 12mm; min-height: 100vh; }
+.conexao { display: none; }
+
+/* Barra de botões (só na tela) */
+.barra {
+  position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  background: #990000; padding: 8px 10px;
+}
+.barra a, .barra button {
+  font: inherit; font-size: 15px; border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer;
+  background: rgba(255,255,255,.18); color: #fff; text-decoration: none;
+}
+.barra button.ativo { background: #fff; color: #990000; font-weight: 700; }
+.barra button.imprimir { background: #1b7a2e; font-weight: 700; margin-left: auto; }
+.status { color: #fff; font-size: 13px; opacity: .85; }
+.aviso { background: #fff3b0; border: 1px solid #d9a400; border-radius: 6px; padding: 8px 10px; font-size: 14px; }
+.vazio { color: #666; text-align: center; padding: 30px; }
+
+/* Cabeçalho das listas */
+.cab { display: flex; gap: 14px; align-items: center; border-bottom: 3px solid #990000; padding-bottom: 8px; margin-bottom: 10px; }
+.cab img { width: 64px; height: 64px; }
+.cab-org { font-size: 11pt; color: #990000; font-weight: 700; text-transform: uppercase; }
+.cab h1 { margin: 2px 0; font-size: 20pt; }
+.cab-sub { font-size: 10.5pt; color: #333; }
+
+/* Nominata dos presentes */
+.nominata { margin: 0; padding-left: 2.2em; font-size: 13pt; }
+.nominata li { padding: 5px 0; border-bottom: 1px solid #ddd; page-break-inside: avoid; }
+.n-nome { font-weight: 700; font-size: 14pt; }
+.n-cargo { font-size: 12pt; }
+
+/* Tabelas (nominata completa e medalhas) */
+.tabela { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+.tabela th, .tabela td { border: 1px solid #999; padding: 4px 5px; vertical-align: top; text-align: left; }
+.tabela th { background: #eee; }
+.tabela tr { page-break-inside: avoid; }
+.tabela thead { display: table-header-group; }
+.tabela tr.cont td { border-top: 1px dashed #ccc; }
+.c-num { width: 26px; text-align: center; font-weight: 700; }
+.c-box { width: 22px; text-align: center; font-size: 13pt; }
+.c-cargo { width: 34%; }
+.c-nome { width: 28%; }
+.c-rep { width: 25%; }
+.c-sit { width: 25%; white-space: nowrap; }
+.varias { font-size: 9pt; color: #555; font-weight: 400; }
+.linha { display: inline-block; width: 100%; border-bottom: 1px solid #555; height: 1.1em; }
+.tabela tr.grupo td { background: #990000; color: #fff; font-weight: 700; }
+.tabela tr.riscado b { text-decoration: line-through; color: #777; }
+.guerra { font-size: 9pt; color: #555; }
+.rodape { margin-top: 12px; font-size: 11pt; }
+
+/* Cartões do cerimonial: 2 por folha A4, como no modelo */
+.folha { display: flex; flex-direction: column; gap: 14mm; padding: 4mm 0; page-break-after: always; }
+.folha:last-child { page-break-after: auto; }
+.cartao {
+  border: 2.5px solid #c00000; padding: 8mm 9mm; height: 118mm;
+  display: flex; flex-direction: column; justify-content: space-between; page-break-inside: avoid;
+}
+.cartao-cab { display: flex; align-items: center; gap: 10mm; }
+.cartao-cab img { width: 34mm; height: 34mm; }
+.cartao-tit { flex: 1; font-size: 20pt; font-weight: 700; }
+.cartao-ordem { width: 24mm; text-align: center; font-size: 10pt; color: #555; }
+.cartao-ordem b { font-size: 22pt; color: #000; }
+.campo { display: flex; gap: 6px; align-items: baseline; font-size: 13pt; }
+.campo b { white-space: nowrap; }
+.campo .valor { font-size: 13pt; font-weight: 700; }
+.campo.esp { margin-top: 4mm; }
+.campo .linha { flex: 1; }
+
+@media print {
+  body { background: #fff; }
+  .nao-imprimir { display: none !important; }
+  #conteudo { padding: 0; max-width: none; min-height: 0; }
+  body[data-tipo="cartoes"] #conteudo { padding: 0; }
+}

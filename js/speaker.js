@@ -1,7 +1,7 @@
 // Tela do Speaker (tablet): SOMENTE LEITURA. Nenhuma gravação é feita aqui.
 import {
   iniciar, ouvirTudo, esc, $, hora,
-  calcularNominata, chegadasPorCargo, statusMedalha, gruposMedalhas
+  calcularNominata, chegadasPorCargo, statusMedalha, gruposMedalhas, nomeAgraciado
 } from "./comum.js";
 
 let estado = { chegadas: {}, medalhas: {}, cargosEdit: {} };
@@ -55,7 +55,8 @@ function renderMedalhas() {
         <div class="linha-med st-${st.status}">
           <div class="num">${m.n}</div>
           <div class="corpo">
-            <div class="nome">${esc(m.posto)} ${esc(m.nome)}</div>
+            <div class="nome">${esc(nomeAgraciado(m).principal)}</div>
+            ${nomeAgraciado(m).secundario ? `<div class="guerra-sp">${esc(nomeAgraciado(m).secundario)}</div>` : ""}
             ${m.guerra ? `<div class="guerra-sp">${esc(m.guerra)}</div>` : ""}
             <div class="status">${txt}</div>
           </div>

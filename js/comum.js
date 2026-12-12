@@ -254,6 +254,14 @@ export function statusMedalha(m, medalhasDb, porCargo) {
   return { status: "pendente", representante: "", origem: null };
 }
 
+// Nome do agraciado para leitura: posto curto vai junto ("Cap QOEM Fulano");
+// cargo longo (civis) vai numa segunda linha.
+export function nomeAgraciado(m) {
+  const curto = m.posto.length <= 16 && !m.posto.includes(",");
+  return curto ? { principal: `${m.posto} ${m.nome}`, secundario: "" }
+               : { principal: m.nome, secundario: m.posto };
+}
+
 // Faixas de medalha consecutivas (mantém a ordem de entrega do CSV)
 export function gruposMedalhas() {
   const grupos = [];

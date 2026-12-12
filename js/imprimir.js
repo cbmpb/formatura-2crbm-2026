@@ -1,0 +1,170 @@
+// Página de impressão: nominata, medalhas e cartões do cerimonial.
+// Os modelos "completa", "medalhas" e "cartoes" funcionam mesmo sem internet (usam os dados do CSV).
+// O modelo "presentes" usa as chegadas registradas no app (precisa de conexão).
+import {
+  iniciar, ouvirTudo, CARGOS, esc, $, hora,
+  calcularNominata, chegadasPorCargo, statusMedalha, gruposMedalhas, nomePrevisto, nomeAgraciado
+} from "./comum.js";
+import { EVENTO } from "./config.js";
+
+const DATA_EVENTO = "14 de dezembro de 2026 · 14h · Garden Hotel, Campina Grande-PB";
+let estado = { chegadas: {}, medalhas: {}, cargosEdit: {} };
+let conectado = false;
+const params = new URLSearchParams(location.search);
+let tipo = params.get("tipo") || "presentes";
+
+const cabecalho = (titulo, sub = "") => `
+  <div class="cab">
+    <img src="img/brasao.jpg" alt="">
+    <div>
+      <div class="cab-org">Corpo de Bombeiros Militar da Paraíba · 2º CRBM</div>
+      <h1>${titulo}</h1>
+      <div class="cab-sub">${EVENTO} · ${DATA_EVENTO}${sub ? "<br>" + sub : ""}</div>
+    </div>
+  </div>`;
+
+const agora = () => new Date().toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+// ---------- Nominata dos presentes (ao vivo) ----------
+function htmlPresentes() {
+  if (!conectado) return cabecalho("Nominata") + `<p class="aviso nao-imprimir">Conectando ao banco de dados…
+    Este modelo precisa de internet. Sem internet, use a "Nominata completa (para marcar)".</p>`;
+  const lista = calcularNominata(estado.chegadas);
+  const pendentes = lista.filter(c => c.atencao).length;
+  return cabecalho("Nominata", `Autoridades presentes: <b>${lista.length}</b> · gerada em ${agora()}`) +
+    (pendentes ? `<p class="aviso nao-imprimir">⚠ ${pendentes} registro(s) com alerta amarelo (fora da lista ou possível duplicidade).
+      Confira na Admin antes de imprimir para entregar às autoridades.</p>` : "") +
+    (lista.length ? `<ol class="nominata">${lista.map(c => `
+      <li>
+        <div class="n-nome">${esc(c.nome)}${c.representando ? "," : ""}</div>
+        <div class="n-cargo">${esc(c.leitura)}</div>
+      </li>`).join("")}</ol>` : `<p class="vazio">Nenhuma autoridade registrada ainda.</p>`);
+}
+
+// ---------- Nominata completa, para marcar à mão ----------
+function htmlCompleta() {
+  let linhas = "";
+  let i = 0;
+  for (const c of CARGOS) {
+    if (c.tipo === "Agraciado") continue;
+    i++;
+    const nome = nomePrevisto(c, estado.cargosEdit);
+    const qtd = c.tipo === "Várias" ? 3 : 1;
+    for (let k = 0; k < qtd; k++) {
+      linhas += `
+        <tr${k ? ' class="cont"' : ""}>
+          <td class="c-num">${k ? "" : i}</td>
+          <td class="c-box">☐</td>
+          <td class="c-cargo">${k ? "" : `<b>${esc(c.cargo)}</b>${c.tipo === "Várias" ? ' <span class="varias">(pode haver mais de um)</span>' : ""}`}</td>
+          <td class="c-nome">${nome && !k ? esc(nome) : '<span class="linha"></span>'}</td>
+          <td class="c-rep"><span class="linha"></span></td>
+        </tr>`;
+    }
+  }
+  return cabecalho("Nominata completa – para marcar", "Marque ☐ quem chegou. Ordem de precedência. Se for representante, escreva o nome dele na última coluna.") + `
+    <table class="tabela">
+      <thead><tr><th>#</th><th>✓</th><th>Cargo</th><th>Nome</th><th>Representante (se houver)</th></tr></thead>
+      <tbody>${linhas}</tbody>
+    </table>
+    <p class="rodape">Outras autoridades (fora da lista): ________________________________________________</p>
+    <p class="rodape">______________________________________________________________________________</p>`;
+}
+
+// ---------- Medalhas ----------
+// Há alguma medalha já marcada (manual ou automática)?
+function MEDALHAS_TEM_SITUACAO(porCargo) {
+  return gruposMedalhas().some(g => g.itens.some(m => statusMedalha(m, estado.medalhas, porCargo).status !== "pendente"));
+}
+function htmlMedalhas() {
+  const porCargo = chegadasPorCargo(estado.chegadas);
+  const temDados = conectado && MEDALHAS_TEM_SITUACAO(porCargo);
+  const nomes = { presente: "Presente", representado: "Representado", ausente: "AUSENTE – pular", pendente: "" };
+  let html = "";
+  for (const g of gruposMedalhas()) {
+    html += `<tr class="grupo"><td colspan="4">${esc(g.medalha)}</td></tr>`;
+    for (const m of g.itens) {
+      const st = temDados ? statusMedalha(m, estado.medalhas, porCargo) : { status: "pendente" };
+      const situacao = st.status === "representado" ? `Representado por ${esc(st.representante)}` : nomes[st.status];
+      const ag = nomeAgraciado(m);
+      html += `
+        <tr class="${st.status === "ausente" ? "riscado" : ""}">
+          <td class="c-num">${m.n}</td>
+          <td><b>${esc(ag.principal)}</b>${ag.secundario ? `<div class="guerra">${esc(ag.secundario)}</div>` : ""}${m.guerra ? `<div class="guerra">${esc(m.guerra)}</div>` : ""}</td>
+          <td class="c-sit">${situacao || "☐ Presente&nbsp;&nbsp;☐ Ausente"}</td>
+          <td class="c-rep">${st.status === "representado" ? "" : '<span class="linha"></span>'}</td>
+        </tr>`;
+    }
+  }
+  return cabecalho("Medalhas – ordem de entrega",
+      temDados ? `Situação registrada no app até ${agora()}` : "Marque à mão a situação de cada agraciado") + `
+    <table class="tabela">
+      <thead><tr><th>Nº</th><th>Agraciado</th><th>Situação</th><th>Representante (se houver)</th></tr></thead>
+      <tbody>${html}</tbody>
+    </table>`;
+}
+
+// ---------- Cartões do cerimonial (modelo dos documentos base) ----------
+function cartao({ ordem = "", nome = "", cargo = "" }) {
+  const campo = v => v ? `<span class="valor">${esc(v)}</span>` : `<span class="linha"></span>`;
+  return `
+    <div class="cartao">
+      <div class="cartao-cab">
+        <img src="img/brasao.jpg" alt="">
+        <div class="cartao-tit">CERIMONIAL</div>
+        <div class="cartao-ordem">${ordem ? `Ordem<br><b>${ordem}</b>` : ""}</div>
+      </div>
+      <div class="campo"><b>Nome:</b> ${campo(nome)}</div>
+      <div class="campo"><b>Cargo/Função:</b> ${campo(cargo)}</div>
+      <div class="campo esp"><b>Representante:</b> <span class="linha"></span></div>
+      <div class="campo"><b>Cargo/função:</b> <span class="linha"></span></div>
+    </div>`;
+}
+function htmlCartoes() {
+  const lista = [];
+  let i = 0;
+  for (const c of CARGOS) {
+    if (c.tipo === "Agraciado") continue;
+    i++;
+    const qtd = c.tipo === "Várias" ? 2 : 1;
+    for (let k = 0; k < qtd; k++) {
+      lista.push({ ordem: i, nome: c.tipo === "Várias" ? "" : nomePrevisto(c, estado.cargosEdit), cargo: c.cargo });
+    }
+  }
+  for (let k = 0; k < 10; k++) lista.push({});   // cartões em branco
+  let html = "";
+  for (let p = 0; p < lista.length; p += 2) {
+    html += `<div class="folha">${cartao(lista[p])}${lista[p + 1] ? cartao(lista[p + 1]) : ""}</div>`;
+  }
+  return `<p class="aviso nao-imprimir">${lista.length} cartões (${Math.ceil(lista.length / 2)} folhas A4): um por cargo na ordem de precedência,
+    2 para cada cargo com várias pessoas e 10 em branco. O número "Ordem" ajuda o speaker a organizar os cartões.</p>` + html;
+}
+
+// ---------- desenhar ----------
+function render() {
+  document.body.dataset.tipo = tipo;
+  document.querySelectorAll("[data-tipo]").forEach(b => b.classList.toggle("ativo", b.dataset.tipo === tipo));
+  const f = { presentes: htmlPresentes, completa: htmlCompleta, medalhas: htmlMedalhas, cartoes: htmlCartoes }[tipo] || htmlPresentes;
+  $("#conteudo").innerHTML = f();
+}
+
+document.querySelectorAll("[data-tipo]").forEach(b => b.addEventListener("click", () => {
+  tipo = b.dataset.tipo;
+  history.replaceState(null, "", "?tipo=" + tipo);
+  render();
+}));
+$("#btnImprimir").addEventListener("click", () => window.print());
+
+render();   // desenha já com os dados do CSV (funciona sem internet)
+
+try {
+  $("#status").textContent = "Conectando…";
+  await iniciar();
+  ouvirTudo(s => {
+    estado = s;
+    conectado = true;
+    $("#status").textContent = "Dados ao vivo ✓";
+    render();
+  });
+} catch {
+  $("#status").textContent = "Sem conexão: usando os dados do CSV";
+}
