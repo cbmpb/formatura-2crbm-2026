@@ -1,6 +1,6 @@
 // ARQUIVO GERADO AUTOMATICAMENTE por ferramentas/gerar-data.js
 // Não edite à mão: altere cargos.csv / medalhas.csv e rode o gerador de novo.
-// Gerado em 11/12/2026, 21:27:26
+// Gerado em 11/12/2026, 22:30:20
 
 export const CARGOS = [
  {
@@ -75,7 +75,7 @@ export const CARGOS = [
  },
  {
   "ordem": 110,
-  "opcao": "Comandante-Geral do CBMPB (Cel Lucas Severiano)",
+  "opcao": "Comandante-Geral do CBMPB (Cel Lucas)",
   "cargo": "Comandante-Geral do Corpo de Bombeiros Militar da Paraíba",
   "nome": "Cel QOEM Lucas Severiano de Lima Medeiros",
   "tipo": "Única"
@@ -96,7 +96,7 @@ export const CARGOS = [
  },
  {
   "ordem": 140,
-  "opcao": "Comandante do 31º BIMtz (Cel Vicente Paulo)",
+  "opcao": "Comandante do 31º BIMtz (Cel Campos)",
   "cargo": "Comandante do 31º Batalhão de Infantaria Motorizado",
   "nome": "Cel EB Vicente Paulo Campos Júnior",
   "tipo": "Única"
@@ -173,7 +173,7 @@ export const CARGOS = [
  },
  {
   "ordem": 250,
-  "opcao": "Subcomandante-Geral do CBMPB (Cel Katty Sabrina)",
+  "opcao": "Subcomandante-Geral do CBMPB (Cel Sabrina)",
   "cargo": "Subcomandante-Geral do Corpo de Bombeiros Militar da Paraíba",
   "nome": "Cel QOEM Katty Sabrina do Nascimento Silva",
   "tipo": "Única"
@@ -187,7 +187,7 @@ export const CARGOS = [
  },
  {
   "ordem": 270,
-  "opcao": "Corregedor do CBMPB (Cel Julio Neto)",
+  "opcao": "Corregedor do CBMPB (Cel Figueiredo)",
   "cargo": "Corregedor do CBMPB",
   "nome": "Cel QOEM Julio Neto Gomes de Figueiredo",
   "tipo": "Única"
@@ -201,14 +201,14 @@ export const CARGOS = [
  },
  {
   "ordem": 290,
-  "opcao": "Diretor de Segurança e Prevenção Contra Incêndio (Cel Tiago Aragão)",
+  "opcao": "Diretor de Segurança e Prevenção Contra Incêndio (Cel Aragão)",
   "cargo": "Diretor de Segurança e Prevenção Contra Incêndio do CBMPB",
   "nome": "Cel QOEM Tiago Aragão de Almeida",
   "tipo": "Única"
  },
  {
   "ordem": 300,
-  "opcao": "Diretor de Educação e Pesquisa (Cel Jeyveson)",
+  "opcao": "Diretor de Educação e Pesquisa (Cel Silva Santos)",
   "cargo": "Diretor de Educação e Pesquisa do CBMPB",
   "nome": "Cel QOEM Jeyveson da Silva Santos",
   "tipo": "Única"
@@ -236,7 +236,7 @@ export const CARGOS = [
  },
  {
   "ordem": 340,
-  "opcao": "Diretor de Tecnologia da Informação (Cel Arthur Tibério)",
+  "opcao": "Diretor de Tecnologia da Informação (Cel Lacerda)",
   "cargo": "Diretor de Tecnologia da Informação do CBMPB",
   "nome": "Cel QOEM Arthur Tibério de Lacerda Vieira",
   "tipo": "Única"
@@ -250,7 +250,7 @@ export const CARGOS = [
  },
  {
   "ordem": 360,
-  "opcao": "Comandante do 2º CRBM (Cel Carlos Jean)",
+  "opcao": "Comandante do 2º CRBM (Cel Jean Benício)",
   "cargo": "Comandante do 2º Comando Regional Bombeiro Militar",
   "nome": "Cel QOEM Carlos Jean Vieira Benício de Sá",
   "tipo": "Única"
@@ -264,7 +264,7 @@ export const CARGOS = [
  },
  {
   "ordem": 380,
-  "opcao": "Comandante do 4º CRBM (Cel Hermínio)",
+  "opcao": "Comandante do 4º CRBM (Cel Paiva Neto)",
   "cargo": "Comandante do 4º Comando Regional Bombeiro Militar",
   "nome": "Cel QOEM Francisco Hermínio de Paiva Neto",
   "tipo": "Única"
@@ -341,14 +341,14 @@ export const CARGOS = [
  },
  {
   "ordem": 490,
-  "opcao": "Comandante da 10ª CIBM - Cuité (Maj Luã)",
+  "opcao": "Comandante da 10ª CIBM - Cuité (Maj Lucas)",
   "cargo": "Comandante da 10ª Companhia Independente de Bombeiro Militar",
   "nome": "Maj QOEM Luã Lucas Felizardo Rodrigues",
   "tipo": "Única"
  },
  {
   "ordem": 500,
-  "opcao": "Comandante da 8ª CIBM - Juazeirinho (Cap Manoel Henriques)",
+  "opcao": "Comandante da 8ª CIBM - Juazeirinho (Cap Neto)",
   "cargo": "Comandante da 8ª Companhia Independente de Bombeiro Militar",
   "nome": "Cap QOEM Manoel Henriques Sobrinho Neto",
   "tipo": "Única"
@@ -438,7 +438,7 @@ export const MEDALHAS = [
   "medalha": "Ordem do Mérito Bombeiro Militar Gen. Aristarcho Pessoa",
   "posto": "Cel QOEM",
   "nome": "Carlos Jean Vieira Benício de Sá",
-  "guerra": "",
+  "guerra": "CEL JEAN BENÍCIO",
   "cargo": 360
  },
  {
@@ -446,7 +446,7 @@ export const MEDALHAS = [
   "medalha": "Ordem do Mérito Bombeiro Militar Gen. Aristarcho Pessoa",
   "posto": "Cap QOEM",
   "nome": "Manoel Henriques Sobrinho Neto",
-  "guerra": "",
+  "guerra": "CAP NETO",
   "cargo": 500
  },
  {
@@ -454,7 +454,7 @@ export const MEDALHAS = [
   "medalha": "Serviços Distintos (militares)",
   "posto": "Cel EB, Comandante do 31º BIMtz",
   "nome": "Vicente Paulo Campos Júnior",
-  "guerra": "",
+  "guerra": "CEL CAMPOS",
   "cargo": 140
  },
  {
@@ -462,7 +462,7 @@ export const MEDALHAS = [
   "medalha": "Serviços Distintos (militares)",
   "posto": "TC QOEM",
   "nome": "Thiago Antonio Araujo Vaz da Costa",
-  "guerra": "TC Antônio – CSPCI/2º BBM",
+  "guerra": "TC ANTONIO – Chefe do CSPCI/2º CRBM",
   "cargo": null
  },
  {
@@ -470,15 +470,15 @@ export const MEDALHAS = [
   "medalha": "Serviços Distintos (militares)",
   "posto": "Maj QOEM",
   "nome": "Luiz Geraldo Tavares de Melo Neto",
-  "guerra": "",
+  "guerra": "MAJ TAVARES",
   "cargo": 460
  },
  {
   "n": 6,
   "medalha": "Serviços Distintos (militares)",
   "posto": "Cap QOEM",
-  "nome": "Priscilla Karla Lemos Paiva Marques",
-  "guerra": "",
+  "nome": "Priscilla Karla Marques Paiva Lemos",
+  "guerra": "CAP PRISCILLA",
   "cargo": null
  },
  {
@@ -486,7 +486,7 @@ export const MEDALHAS = [
   "medalha": "Serviços Distintos (militares)",
   "posto": "1º Ten QOEM",
   "nome": "Bárbara Ellen Barbosa de Araújo",
-  "guerra": "",
+  "guerra": "TEN BÁRBARA",
   "cargo": null
  },
  {
@@ -494,7 +494,7 @@ export const MEDALHAS = [
   "medalha": "Serviços Distintos (militares)",
   "posto": "1º Ten QOE",
   "nome": "Alberto Gomes do Nascimento",
-  "guerra": "",
+  "guerra": "TEN ALBERTO",
   "cargo": null
  },
  {
@@ -502,7 +502,7 @@ export const MEDALHAS = [
   "medalha": "Serviços Distintos (militares)",
   "posto": "1º Ten GMR",
   "nome": "Laelson Silva",
-  "guerra": "",
+  "guerra": "TEN LAELSON",
   "cargo": null
  },
  {
@@ -510,7 +510,7 @@ export const MEDALHAS = [
   "medalha": "Serviços Distintos (militares)",
   "posto": "2º Ten QOEM",
   "nome": "Tiago Henriques Ferreira de Oliveira",
-  "guerra": "",
+  "guerra": "TEN HENRIQUES",
   "cargo": null
  },
  {
@@ -518,7 +518,7 @@ export const MEDALHAS = [
   "medalha": "Serviços Distintos (militares)",
   "posto": "2º Ten QOEM",
   "nome": "João Victor Maia Paz",
-  "guerra": "",
+  "guerra": "TEN JOÃO",
   "cargo": null
  },
  {
@@ -526,7 +526,7 @@ export const MEDALHAS = [
   "medalha": "Serviços Distintos (militares)",
   "posto": "2º Sgt QPC",
   "nome": "Talles Henrique da Silva Vicente",
-  "guerra": "",
+  "guerra": "SGT VICENTE",
   "cargo": null
  },
  {
@@ -534,7 +534,7 @@ export const MEDALHAS = [
   "medalha": "Serviços Distintos (militares)",
   "posto": "3º Sgt QPC",
   "nome": "Emanuel Fernando da Silva",
-  "guerra": "",
+  "guerra": "SGT FERNANDO",
   "cargo": null
  },
  {
@@ -542,7 +542,7 @@ export const MEDALHAS = [
   "medalha": "Serviços Distintos (militares)",
   "posto": "3º Sgt QPC",
   "nome": "Antonio Gustavo Ferreira",
-  "guerra": "",
+  "guerra": "SGT ANTONIO",
   "cargo": null
  },
  {
@@ -606,7 +606,7 @@ export const MEDALHAS = [
   "medalha": "Valor Bombeiro Militar 10 anos",
   "posto": "1º Ten QOEM",
   "nome": "Crislaine Macedo Trajano",
-  "guerra": "",
+  "guerra": "TEN CRISLAINE",
   "cargo": null
  },
  {
@@ -614,7 +614,7 @@ export const MEDALHAS = [
   "medalha": "Valor Bombeiro Militar 10 anos",
   "posto": "3º Sgt QPC",
   "nome": "Flavio Batista de Vasconcelos",
-  "guerra": "",
+  "guerra": "SGT FLAVIO",
   "cargo": null
  },
  {
@@ -622,7 +622,7 @@ export const MEDALHAS = [
   "medalha": "Valor Bombeiro Militar 10 anos",
   "posto": "3º Sgt QPC",
   "nome": "Olavo Rei Filho de Queiroz",
-  "guerra": "",
+  "guerra": "SGT REI",
   "cargo": null
  },
  {
@@ -630,7 +630,7 @@ export const MEDALHAS = [
   "medalha": "Valor Bombeiro Militar 20 anos",
   "posto": "Cap QOE",
   "nome": "Cícero Gonçalves da Silva",
-  "guerra": "",
+  "guerra": "CAP GONÇALVES",
   "cargo": null
  },
  {
@@ -638,7 +638,7 @@ export const MEDALHAS = [
   "medalha": "Valor Bombeiro Militar 20 anos",
   "posto": "1º Ten QOE",
   "nome": "Walter Gomes de Sousa",
-  "guerra": "",
+  "guerra": "TEN WALTER",
   "cargo": null
  },
  {
@@ -646,7 +646,7 @@ export const MEDALHAS = [
   "medalha": "Valor Bombeiro Militar 30 anos",
   "posto": "1º Sgt GMR",
   "nome": "Carlos Alberto Belo da Silva",
-  "guerra": "",
+  "guerra": "SGT C ALBERTO",
   "cargo": null
  },
  {
@@ -654,7 +654,7 @@ export const MEDALHAS = [
   "medalha": "Mérito do Instrutor Sgt Alexandre Loureiro Júnior",
   "posto": "Cap QOEM",
   "nome": "Valdir Fernandes da Silva",
-  "guerra": "",
+  "guerra": "CAP VALDIR",
   "cargo": 510
  },
  {
@@ -662,7 +662,7 @@ export const MEDALHAS = [
   "medalha": "Mérito do Instrutor Sgt Alexandre Loureiro Júnior",
   "posto": "1º Ten QOEM",
   "nome": "Paulo Wescley da Silva",
-  "guerra": "",
+  "guerra": "TEN WESCLEY",
   "cargo": 520
  },
  {
@@ -670,7 +670,7 @@ export const MEDALHAS = [
   "medalha": "Brasão Praça Mais Distinta",
   "posto": "1º Sgt QPC",
   "nome": "Gilberto Ferreira de Melo",
-  "guerra": "",
+  "guerra": "SGT GILBERTO",
   "cargo": null
  },
  {
@@ -678,7 +678,7 @@ export const MEDALHAS = [
   "medalha": "Brasão Praça Mais Distinta",
   "posto": "2º Sgt QPC",
   "nome": "Gerônimo Eduardo Pereira da Silva",
-  "guerra": "",
+  "guerra": "SGT GERÔNIMO",
   "cargo": null
  },
  {
@@ -686,7 +686,7 @@ export const MEDALHAS = [
   "medalha": "Brasão Praça Mais Distinta",
   "posto": "3º Sgt QPC",
   "nome": "Hiago Santos Lima",
-  "guerra": "",
+  "guerra": "SGT HIAGO",
   "cargo": null
  },
  {
@@ -694,7 +694,7 @@ export const MEDALHAS = [
   "medalha": "Brasão Praça Mais Distinta",
   "posto": "3º Sgt QPC",
   "nome": "Bruno Rafael Fernandes Dantas",
-  "guerra": "",
+  "guerra": "SGT R FERNANDES",
   "cargo": null
  },
  {
@@ -702,7 +702,7 @@ export const MEDALHAS = [
   "medalha": "Brasão Praça Mais Distinta",
   "posto": "3º Sgt QPC",
   "nome": "Rodrigo Alexandre de Araújo",
-  "guerra": "",
+  "guerra": "SGT RODRIGO",
   "cargo": null
  },
  {
@@ -710,7 +710,7 @@ export const MEDALHAS = [
   "medalha": "Mérito Pessoal (militares)",
   "posto": "TC QOEM",
   "nome": "Antônio da Silveira",
-  "guerra": "",
+  "guerra": "TC SILVEIRA – Subcmt do 2º CRBM",
   "cargo": null
  },
  {
@@ -718,7 +718,7 @@ export const MEDALHAS = [
   "medalha": "Mérito Pessoal (militares)",
   "posto": "Maj QOEM",
   "nome": "Mário Germano Estelita Lins",
-  "guerra": "",
+  "guerra": "MAJ GERMANO",
   "cargo": 470
  },
  {
@@ -726,7 +726,7 @@ export const MEDALHAS = [
   "medalha": "Mérito Pessoal (militares)",
   "posto": "Maj QOEM",
   "nome": "Marcos Guedes do Nascimento",
-  "guerra": "",
+  "guerra": "MAJ MARCOS GUEDES",
   "cargo": null
  },
  {
@@ -734,7 +734,7 @@ export const MEDALHAS = [
   "medalha": "Mérito Pessoal (militares)",
   "posto": "Cap QOEM",
   "nome": "Avlanfranci Barbosa Marcelino",
-  "guerra": "",
+  "guerra": "CAP MARCELINO",
   "cargo": null
  },
  {
@@ -742,7 +742,7 @@ export const MEDALHAS = [
   "medalha": "Mérito Pessoal (militares)",
   "posto": "1º Ten QOEM",
   "nome": "Cledison Sousa Silva",
-  "guerra": "",
+  "guerra": "TEN CLEDISON",
   "cargo": null
  },
  {
@@ -750,7 +750,7 @@ export const MEDALHAS = [
   "medalha": "Mérito Pessoal (militares)",
   "posto": "1º Ten QOE",
   "nome": "Clemilson Sousa Silva",
-  "guerra": "",
+  "guerra": "TEN CLEMILSON",
   "cargo": null
  },
  {
@@ -758,7 +758,7 @@ export const MEDALHAS = [
   "medalha": "Mérito Pessoal (militares)",
   "posto": "1º Sgt QPC",
   "nome": "Adailton Claudino da Silva",
-  "guerra": "",
+  "guerra": "SGT ADAILTON",
   "cargo": null
  },
  {
@@ -766,7 +766,7 @@ export const MEDALHAS = [
   "medalha": "Mérito Pessoal (militares)",
   "posto": "1º Sgt QPC",
   "nome": "Marinaldo José da Silva",
-  "guerra": "",
+  "guerra": "SGT MARINALDO",
   "cargo": null
  },
  {
@@ -774,7 +774,7 @@ export const MEDALHAS = [
   "medalha": "Mérito Pessoal (militares)",
   "posto": "1º Sgt QPC",
   "nome": "Fransueli de Freitas Pereira",
-  "guerra": "",
+  "guerra": "SGT FREITAS",
   "cargo": null
  },
  {
@@ -782,7 +782,7 @@ export const MEDALHAS = [
   "medalha": "Mérito Pessoal (militares)",
   "posto": "1º Sgt GMR",
   "nome": "Joaquim Araujo Costa",
-  "guerra": "",
+  "guerra": "SGT JOAQUIM",
   "cargo": null
  },
  {
@@ -806,7 +806,7 @@ export const MEDALHAS = [
   "medalha": "Láurea de Destaque Operacional, série Ouro",
   "posto": "TC QOEM",
   "nome": "José Antônio Ferreira da Rocha Silva",
-  "guerra": "",
+  "guerra": "TC ROCHA – Diretor da 1ª ECBM",
   "cargo": null
  },
  {
@@ -814,7 +814,7 @@ export const MEDALHAS = [
   "medalha": "Láurea de Destaque Operacional, série Prata",
   "posto": "Maj QOEM",
   "nome": "Kellen Sueli Barbosa Aires",
-  "guerra": "",
+  "guerra": "MAJ KELLEN",
   "cargo": 480
  },
  {
@@ -822,7 +822,7 @@ export const MEDALHAS = [
   "medalha": "Láurea de Destaque Operacional, série Prata",
   "posto": "Maj QOEM",
   "nome": "Eliude Bruno Freitas Santiago",
-  "guerra": "",
+  "guerra": "MAJ ELIUDE",
   "cargo": null
  },
  {
@@ -830,7 +830,7 @@ export const MEDALHAS = [
   "medalha": "Láurea de Destaque Operacional, série Prata",
   "posto": "Maj QOEM",
   "nome": "Luã Lucas Felizardo Rodrigues",
-  "guerra": "",
+  "guerra": "MAJ LUCAS",
   "cargo": 490
  },
  {
@@ -838,7 +838,7 @@ export const MEDALHAS = [
   "medalha": "Láurea de Destaque Operacional, série Bronze",
   "posto": "1º Ten QOEM",
   "nome": "Victor Galvão Ribeiro de Araújo",
-  "guerra": "",
+  "guerra": "TEN GALVÃO",
   "cargo": null
  },
  {
@@ -846,7 +846,7 @@ export const MEDALHAS = [
   "medalha": "Láurea de Destaque Operacional, série Ouro",
   "posto": "2º Sgt BM",
   "nome": "Anderson de Souto Diniz",
-  "guerra": "",
+  "guerra": "SGT ANDERSON",
   "cargo": null
  },
  {
@@ -854,7 +854,7 @@ export const MEDALHAS = [
   "medalha": "Láurea de Destaque Operacional, série Prata",
   "posto": "3º Sgt QPC",
   "nome": "Eduardo Farias de Albuquerque",
-  "guerra": "",
+  "guerra": "SGT ALBUQUERQUE",
   "cargo": null
  },
  {
@@ -862,7 +862,7 @@ export const MEDALHAS = [
   "medalha": "Láurea de Destaque Operacional, série Prata",
   "posto": "3º Sgt QPC",
   "nome": "Edigar Alves de Araújo",
-  "guerra": "",
+  "guerra": "SGT EDIGAR",
   "cargo": null
  },
  {
@@ -870,7 +870,7 @@ export const MEDALHAS = [
   "medalha": "Láurea de Destaque Operacional, série Prata",
   "posto": "3º Sgt QPC",
   "nome": "Janiel Célio dos Santos",
-  "guerra": "",
+  "guerra": "SGT JANIEL",
   "cargo": null
  },
  {
@@ -878,7 +878,7 @@ export const MEDALHAS = [
   "medalha": "Láurea do Mérito Disciplinar, série Bronze",
   "posto": "ST QPC",
   "nome": "José Eugênio dos Santos Alves",
-  "guerra": "",
+  "guerra": "ST EUGÊNIO",
   "cargo": null
  },
  {
@@ -886,7 +886,7 @@ export const MEDALHAS = [
   "medalha": "Láurea do Mérito Disciplinar, série Bronze",
   "posto": "3º Sgt QPC",
   "nome": "Manoel José de Almeida Neto",
-  "guerra": "",
+  "guerra": "SGT NETO",
   "cargo": null
  }
 ];
