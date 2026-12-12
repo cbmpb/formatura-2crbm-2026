@@ -1,6 +1,6 @@
 // ARQUIVO GERADO AUTOMATICAMENTE por ferramentas/gerar-data.js
 // Não edite à mão: altere cargos.csv / medalhas.csv e rode o gerador de novo.
-// Gerado em 11/12/2026, 18:28:12
+// Gerado em 11/12/2026, 21:27:26
 
 export const CARGOS = [
  {
@@ -252,7 +252,7 @@ export const CARGOS = [
   "ordem": 360,
   "opcao": "Comandante do 2º CRBM (Cel Carlos Jean)",
   "cargo": "Comandante do 2º Comando Regional Bombeiro Militar",
-  "nome": "Cel QOEM Carlos Jean Vieira Araújo Benício de Sá",
+  "nome": "Cel QOEM Carlos Jean Vieira Benício de Sá",
   "tipo": "Única"
  },
  {

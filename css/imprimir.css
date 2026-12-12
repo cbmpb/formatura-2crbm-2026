@@ -53,23 +53,25 @@ body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #000; margin:
 .guerra { font-size: 9pt; color: #555; }
 .rodape { margin-top: 12px; font-size: 11pt; }
 
-/* Cartões do cerimonial: 2 por folha A4, como no modelo */
-.folha { display: flex; flex-direction: column; gap: 14mm; padding: 4mm 0; page-break-after: always; }
+/* Cartões do cerimonial: pequenos, 2 colunas, para recortar */
+.folha {
+  display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--linhas, 6), 1fr);
+  height: 272mm; page-break-after: always; border-top: 1px dashed #888; border-left: 1px dashed #888;
+}
 .folha:last-child { page-break-after: auto; }
 .cartao {
-  border: 2.5px solid #c00000; padding: 8mm 9mm; height: 118mm;
-  display: flex; flex-direction: column; justify-content: space-between; page-break-inside: avoid;
+  display: flex; gap: 3mm; padding: 2.5mm 3mm; overflow: hidden;
+  border-right: 1px dashed #888; border-bottom: 1px dashed #888;
 }
-.cartao-cab { display: flex; align-items: center; gap: 10mm; }
-.cartao-cab img { width: 34mm; height: 34mm; }
-.cartao-tit { flex: 1; font-size: 20pt; font-weight: 700; }
-.cartao-ordem { width: 24mm; text-align: center; font-size: 10pt; color: #555; }
-.cartao-ordem b { font-size: 22pt; color: #000; }
-.campo { display: flex; gap: 6px; align-items: baseline; font-size: 13pt; }
-.campo b { white-space: nowrap; }
-.campo .valor { font-size: 13pt; font-weight: 700; }
-.campo.esp { margin-top: 4mm; }
-.campo .linha { flex: 1; }
+.cartao-ordem {
+  flex: none; width: 13mm; display: flex; align-items: center; justify-content: center;
+  font-size: 22pt; font-weight: 800; border-right: 2px solid #990000; color: #990000;
+}
+.cartao-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-around; }
+.campo { display: flex; gap: 4px; align-items: baseline; font-size: 9.5pt; line-height: 1.15; }
+.campo b { white-space: nowrap; color: #444; }
+.campo .valor { font-weight: 700; font-size: 9.5pt; }
+.campo .linha { flex: 1; height: 1em; }
 
 @media print {
   body { background: #fff; }

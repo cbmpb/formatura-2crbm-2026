@@ -104,19 +104,18 @@ function htmlMedalhas() {
 }
 
 // ---------- Cartões do cerimonial (modelo dos documentos base) ----------
+// Cartão pequeno (sem brasão): número de ordem em destaque, para recortar
 function cartao({ ordem = "", nome = "", cargo = "" }) {
   const campo = v => v ? `<span class="valor">${esc(v)}</span>` : `<span class="linha"></span>`;
   return `
     <div class="cartao">
-      <div class="cartao-cab">
-        <img src="img/brasao.jpg" alt="">
-        <div class="cartao-tit">CERIMONIAL</div>
-        <div class="cartao-ordem">${ordem ? `Ordem<br><b>${ordem}</b>` : ""}</div>
+      <div class="cartao-ordem">${ordem || "&nbsp;"}</div>
+      <div class="cartao-corpo">
+        <div class="campo"><b>Nome:</b> ${campo(nome)}</div>
+        <div class="campo"><b>Cargo:</b> ${campo(cargo)}</div>
+        <div class="campo"><b>Repres.:</b> <span class="linha"></span></div>
+        <div class="campo"><b>Cargo:</b> <span class="linha"></span></div>
       </div>
-      <div class="campo"><b>Nome:</b> ${campo(nome)}</div>
-      <div class="campo"><b>Cargo/Função:</b> ${campo(cargo)}</div>
-      <div class="campo esp"><b>Representante:</b> <span class="linha"></span></div>
-      <div class="campo"><b>Cargo/função:</b> <span class="linha"></span></div>
     </div>`;
 }
 function htmlCartoes() {
@@ -131,12 +130,17 @@ function htmlCartoes() {
     }
   }
   for (let k = 0; k < 10; k++) lista.push({});   // cartões em branco
+  // Cartões por folha: 16 (padrão), 12 ou 14 – sempre em 2 colunas
+  const porFolha = [12, 14, 16].includes(Number(params.get("por"))) ? Number(params.get("por")) : 16;
+  const amostra = params.get("amostra") === "1";
+  const usados = amostra ? lista.slice(0, porFolha) : lista;
   let html = "";
-  for (let p = 0; p < lista.length; p += 2) {
-    html += `<div class="folha">${cartao(lista[p])}${lista[p + 1] ? cartao(lista[p + 1]) : ""}</div>`;
+  for (let p = 0; p < usados.length; p += porFolha) {
+    html += `<div class="folha" style="--linhas:${porFolha / 2}">${usados.slice(p, p + porFolha).map(cartao).join("")}</div>`;
   }
-  return `<p class="aviso nao-imprimir">${lista.length} cartões (${Math.ceil(lista.length / 2)} folhas A4): um por cargo na ordem de precedência,
-    2 para cada cargo com várias pessoas e 10 em branco. O número "Ordem" ajuda o speaker a organizar os cartões.</p>` + html;
+  return `<p class="aviso nao-imprimir">${lista.length} cartões, ${porFolha} por folha (${Math.ceil(lista.length / porFolha)} folhas A4):
+    um por cargo na ordem de precedência, 2 para cada cargo com várias pessoas e 10 em branco.
+    O número grande é a ordem de leitura. Recorte nas linhas tracejadas.</p>` + html;
 }
 
 // ---------- desenhar ----------
