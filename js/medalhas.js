@@ -2,7 +2,7 @@
 import {
   iniciar, ouvirTudo, db, ref, set, remove, serverTimestamp,
   MEDALHAS, CARGO_POR_ORDEM, esc, normalizar, hora, $, toast, gravar,
-  chegadasPorCargo, statusMedalha, gruposMedalhas, nomeCerimonialista, pedirCerimonialista
+  chegadasPorCargo, statusMedalha, gruposMedalhas, nomeCerimonialista, pedirCerimonialista, estadoGuardado
 } from "./comum.js";
 
 let estado = { chegadas: {}, medalhas: {}, cargosEdit: {} };
@@ -106,11 +106,11 @@ $("#lista").addEventListener("click", async e => {
   if (!b) return;
   const n = Number(b.dataset.n);
   const m = MEDALHAS.find(x => x.n === n);
-  const caminho = ref(db, "medalhas/" + n);
+  const caminho = "medalhas/" + n;
   const acao = b.dataset.acao;
 
   if (acao === "limpar") {
-    gravar(remove(caminho));
+    gravar("remove", caminho);
     toast("Marcação manual removida");
     return;
   }
@@ -120,9 +120,9 @@ $("#lista").addEventListener("click", async e => {
     representante = await pedirRepresentante(m, st.representante);
     if (!representante) return;
   }
-  gravar(set(caminho, {
+  gravar("set", caminho, {
     status: acao, representante, por: nomeCerimonialista(), hora: serverTimestamp()
-  }));
+  });
   toast(`${m.nome}: ${ROTULO[acao]}`);
 });
 
@@ -133,7 +133,8 @@ $("#btnCerimonialista").addEventListener("click", async () => {
 });
 
 atualizarBotaoCerimonialista();
-await iniciar();
-if (!nomeCerimonialista()) { await pedirCerimonialista(true); atualizarBotaoCerimonialista(); }
-ouvirTudo(s => { estado = s; render(); });
+estado = estadoGuardado();
 render();
+if (!nomeCerimonialista()) { await pedirCerimonialista(true); atualizarBotaoCerimonialista(); }
+await iniciar();
+ouvirTudo(s => { estado = s; render(); });

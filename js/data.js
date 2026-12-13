@@ -1,6 +1,6 @@
 // ARQUIVO GERADO AUTOMATICAMENTE por ferramentas/gerar-data.js
 // Não edite à mão: altere cargos.csv / medalhas.csv e rode o gerador de novo.
-// Gerado em 11/12/2026, 22:30:20
+// Gerado em 13/12/2026, 10:22:43
 
 export const CARGOS = [
  {
@@ -8,427 +8,512 @@ export const CARGOS = [
   "opcao": "Governador do Estado (Lucas Ribeiro)",
   "cargo": "Governador do Estado da Paraíba",
   "nome": "Lucas Ribeiro Novais de Araújo",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Excelentíssimo Senhor"
+ },
+ {
+  "ordem": 15,
+  "opcao": "Vice-Governadora do Estado (Ana Lígia)",
+  "cargo": "Vice-Governadora do Estado da Paraíba",
+  "nome": "Ana Lígia Costa Feliciano",
+  "tipo": "Única",
+  "tratamento": "Excelentíssima Senhora"
  },
  {
   "ordem": 20,
   "opcao": "Presidente da Assembleia Legislativa",
   "cargo": "Presidente da Assembleia Legislativa da Paraíba",
   "nome": "",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Excelentíssimo(a) Senhor(a)"
  },
  {
   "ordem": 30,
-  "opcao": "Presidente do Tribunal de Justiça",
+  "opcao": "Presidente do Tribunal de Justiça (Desembargador Fred Coutinho)",
   "cargo": "Presidente do Tribunal de Justiça da Paraíba",
-  "nome": "",
-  "tipo": "Única"
+  "nome": "Desembargador Frederico Martinho da Nóbrega Coutinho",
+  "tipo": "Única",
+  "tratamento": "Excelentíssimo Senhor"
  },
  {
   "ordem": 40,
   "opcao": "Senador(a)",
   "cargo": "Senador(a) da República",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Excelentíssimo(a) Senhor(a)"
  },
  {
   "ordem": 50,
   "opcao": "Deputado(a) Federal",
   "cargo": "Deputado(a) Federal",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Excelentíssimo(a) Senhor(a)"
  },
  {
   "ordem": 60,
   "opcao": "Prefeito(a) de Campina Grande",
   "cargo": "Prefeito(a) de Campina Grande",
   "nome": "",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Excelentíssimo(a) Senhor(a)"
  },
  {
   "ordem": 70,
   "opcao": "Secretário da Segurança e Defesa Social (Jean Nunes)",
   "cargo": "Secretário de Estado da Segurança e da Defesa Social",
   "nome": "Jean Francisco Bezerra Nunes",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Excelentíssimo Senhor"
+ },
+ {
+  "ordem": 75,
+  "opcao": "Secretário da Educação (Nabor Wanderley)",
+  "cargo": "Secretário de Estado da Educação da Paraíba",
+  "nome": "Nabor Wanderley da Nóbrega Filho",
+  "tipo": "Única",
+  "tratamento": "Excelentíssimo Senhor"
  },
  {
   "ordem": 80,
   "opcao": "Secretário(a) de Estado - outras pastas",
   "cargo": "Secretário(a) de Estado",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Excelentíssimo(a) Senhor(a)"
  },
  {
   "ordem": 90,
   "opcao": "Deputado(a) Estadual",
   "cargo": "Deputado(a) Estadual",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Excelentíssimo(a) Senhor(a)"
  },
  {
   "ordem": 100,
   "opcao": "Comandante-Geral da PMPB (Cel Ronildo)",
   "cargo": "Comandante-Geral da Polícia Militar da Paraíba",
   "nome": "Cel PM José Ronildo Souza da Silva",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Excelentíssimo Senhor"
  },
  {
   "ordem": 110,
   "opcao": "Comandante-Geral do CBMPB (Cel Lucas)",
   "cargo": "Comandante-Geral do Corpo de Bombeiros Militar da Paraíba",
   "nome": "Cel QOEM Lucas Severiano de Lima Medeiros",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Excelentíssimo Senhor"
  },
  {
   "ordem": 120,
   "opcao": "Delegado-Geral da Polícia Civil (André Rabelo)",
   "cargo": "Delegado-Geral da Polícia Civil da Paraíba",
   "nome": "Delegado André Rabelo",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Excelentíssimo Senhor"
  },
  {
   "ordem": 130,
   "opcao": "Secretária Executiva da Segurança (Cel Jousilene)",
   "cargo": "Secretária Executiva da Segurança e da Defesa Social",
   "nome": "Cel QOEM Jousilene Sales Tavares",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhora Coronel"
  },
  {
   "ordem": 140,
   "opcao": "Comandante do 31º BIMtz (Cel Campos)",
   "cargo": "Comandante do 31º Batalhão de Infantaria Motorizado",
   "nome": "Cel EB Vicente Paulo Campos Júnior",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Excelentíssimo Senhor"
  },
  {
   "ordem": 150,
   "opcao": "Capitão dos Portos da Paraíba (CF Costa Bueno)",
   "cargo": "Capitão dos Portos da Paraíba",
   "nome": "Capitão de Fragata Costa Bueno",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Excelentíssimo Senhor"
+ },
+ {
+  "ordem": 155,
+  "opcao": "Major do CBM de São Paulo (Maj Leandro da Hora)",
+  "cargo": "Major do Corpo de Bombeiros Militar do Estado de São Paulo",
+  "nome": "Maj Leandro Viana da Hora",
+  "tipo": "Única",
+  "tratamento": "Senhor Major"
  },
  {
   "ordem": 160,
   "opcao": "Juiz(a)",
   "cargo": "Juiz(a) de Direito",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Excelentíssimo(a) Senhor(a)"
  },
  {
   "ordem": 170,
   "opcao": "Promotor(a) de Justiça",
   "cargo": "Promotor(a) de Justiça",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Excelentíssimo(a) Senhor(a)"
  },
  {
   "ordem": 180,
   "opcao": "Defensor(a) Público(a)",
   "cargo": "Defensor(a) Público(a)",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Excelentíssimo(a) Senhor(a)"
  },
  {
   "ordem": 190,
   "opcao": "Presidente da Câmara Municipal de Campina Grande",
   "cargo": "Presidente da Câmara Municipal de Campina Grande",
   "nome": "",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Excelentíssimo(a) Senhor(a)"
  },
  {
   "ordem": 200,
   "opcao": "Vereador(a)",
   "cargo": "Vereador(a) de Campina Grande",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Excelentíssimo(a) Senhor(a)"
  },
  {
   "ordem": 210,
   "opcao": "Reitor(a) da UFCG",
   "cargo": "Reitor(a) da Universidade Federal de Campina Grande",
   "nome": "",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Magnífico(a)"
  },
  {
   "ordem": 220,
   "opcao": "Reitor(a) da UEPB",
   "cargo": "Reitor(a) da Universidade Estadual da Paraíba",
   "nome": "",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Magnífico(a)"
  },
  {
   "ordem": 230,
   "opcao": "Polícia Federal",
   "cargo": "Representante da Polícia Federal",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Senhor(a)"
  },
  {
   "ordem": 240,
   "opcao": "Polícia Rodoviária Federal",
   "cargo": "Representante da Polícia Rodoviária Federal",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Senhor(a)"
  },
  {
   "ordem": 250,
   "opcao": "Subcomandante-Geral do CBMPB (Cel Sabrina)",
   "cargo": "Subcomandante-Geral do Corpo de Bombeiros Militar da Paraíba",
   "nome": "Cel QOEM Katty Sabrina do Nascimento Silva",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhora Coronel"
  },
  {
   "ordem": 260,
   "opcao": "Chefe do Estado-Maior Geral do CBMPB",
   "cargo": "Chefe do Estado-Maior Geral do CBMPB",
   "nome": "",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor(a) Coronel"
  },
  {
   "ordem": 270,
   "opcao": "Corregedor do CBMPB (Cel Figueiredo)",
   "cargo": "Corregedor do CBMPB",
   "nome": "Cel QOEM Julio Neto Gomes de Figueiredo",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Coronel"
  },
  {
   "ordem": 280,
   "opcao": "Diretor de Apoio Logístico (Cel Keoma)",
   "cargo": "Diretor de Apoio Logístico do CBMPB",
   "nome": "Cel QOEM Keoma do Nascimento Silva",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Coronel"
  },
  {
   "ordem": 290,
   "opcao": "Diretor de Segurança e Prevenção Contra Incêndio (Cel Aragão)",
   "cargo": "Diretor de Segurança e Prevenção Contra Incêndio do CBMPB",
   "nome": "Cel QOEM Tiago Aragão de Almeida",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Coronel"
  },
  {
   "ordem": 300,
   "opcao": "Diretor de Educação e Pesquisa (Cel Silva Santos)",
   "cargo": "Diretor de Educação e Pesquisa do CBMPB",
   "nome": "Cel QOEM Jeyveson da Silva Santos",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Coronel"
  },
  {
   "ordem": 310,
   "opcao": "Diretor(a) de Finanças",
   "cargo": "Diretor(a) de Finanças do CBMPB",
   "nome": "",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor(a) Coronel"
  },
  {
   "ordem": 320,
   "opcao": "Diretor de Gestão de Pessoas (Cel Montezuma)",
   "cargo": "Diretor de Gestão de Pessoas do CBMPB",
   "nome": "Cel QOEM Tiago Feitosa Montezuma de Andrade",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Coronel"
  },
  {
   "ordem": 330,
   "opcao": "Diretor de Saúde (Cel Erik)",
   "cargo": "Diretor de Saúde do CBMPB",
   "nome": "Cel QOEM Erik Francisco Silva de Oliveira",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Coronel"
  },
  {
   "ordem": 340,
   "opcao": "Diretor de Tecnologia da Informação (Cel Lacerda)",
   "cargo": "Diretor de Tecnologia da Informação do CBMPB",
   "nome": "Cel QOEM Arthur Tibério de Lacerda Vieira",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Coronel"
  },
  {
   "ordem": 350,
   "opcao": "Comandante do 1º CRBM (Cel Donelson)",
   "cargo": "Comandante do 1º Comando Regional Bombeiro Militar",
   "nome": "Cel QOEM Donelson de Souza Lira",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Coronel"
  },
  {
   "ordem": 360,
   "opcao": "Comandante do 2º CRBM (Cel Jean Benício)",
   "cargo": "Comandante do 2º Comando Regional Bombeiro Militar",
   "nome": "Cel QOEM Carlos Jean Vieira Benício de Sá",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Coronel"
  },
  {
   "ordem": 370,
   "opcao": "Comandante do 3º CRBM (Cel Saulo)",
   "cargo": "Comandante do 3º Comando Regional Bombeiro Militar",
   "nome": "Cel QOEM Saulo Alves Laurentino",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Coronel"
  },
  {
   "ordem": 380,
   "opcao": "Comandante do 4º CRBM (Cel Paiva Neto)",
   "cargo": "Comandante do 4º Comando Regional Bombeiro Militar",
   "nome": "Cel QOEM Francisco Hermínio de Paiva Neto",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Coronel"
  },
  {
   "ordem": 390,
-  "opcao": "Comandante Regional da PM em Campina Grande",
-  "cargo": "Comandante Regional de Policiamento da PMPB em Campina Grande",
-  "nome": "",
-  "tipo": "Única"
+  "opcao": "Comandante do CPR-I (Cel Hilmário)",
+  "cargo": "Comandante do Comando de Policiamento Regional I",
+  "nome": "Cel PM Hilmário Xavier Silva",
+  "tipo": "Única",
+  "tratamento": "Senhor Coronel"
  },
  {
   "ordem": 400,
-  "opcao": "Delegado(a) Seccional da Polícia Civil em Campina Grande",
-  "cargo": "Delegado(a) Seccional da Polícia Civil em Campina Grande",
-  "nome": "",
-  "tipo": "Única"
+  "opcao": "Superintendente Regional da Polícia Civil em Campina Grande (Paulo Ênio)",
+  "cargo": "Superintendente Regional da Polícia Civil em Campina Grande",
+  "nome": "Paulo Ênio Rabelo de Vasconcelos Filho",
+  "tipo": "Única",
+  "tratamento": "Senhor"
  },
  {
   "ordem": 410,
   "opcao": "Coordenador(a) do CICC",
   "cargo": "Coordenador(a) do Centro Integrado de Comando e Controle",
   "nome": "",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor(a)"
  },
  {
   "ordem": 420,
   "opcao": "Oficial das Forças Armadas",
   "cargo": "Oficial das Forças Armadas",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Senhor(a)"
  },
  {
   "ordem": 430,
   "opcao": "Oficial da PMPB",
   "cargo": "Oficial da Polícia Militar da Paraíba",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Senhor(a)"
  },
  {
   "ordem": 440,
   "opcao": "Oficial do CBMPB de outra unidade",
   "cargo": "Oficial do Corpo de Bombeiros Militar da Paraíba",
   "nome": "",
-  "tipo": "Várias"
+  "tipo": "Várias",
+  "tratamento": "Senhor(a)"
  },
  {
   "ordem": 450,
   "opcao": "Comandante do CFAP",
   "cargo": "Comandante do Centro de Formação e Aperfeiçoamento de Praças",
   "nome": "",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor(a)"
  },
  {
   "ordem": 460,
   "opcao": "Comandante do 2º BBM (Maj Tavares)",
   "cargo": "Comandante do 2º Batalhão de Bombeiro Militar",
   "nome": "Maj QOEM Luiz Geraldo Tavares de Melo Neto",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Major"
  },
  {
   "ordem": 470,
   "opcao": "Comandante do 7º BBM (Maj Germano)",
   "cargo": "Comandante do 7º Batalhão de Bombeiro Militar",
   "nome": "Maj QOEM Mário Germano Estelita Lins",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Major"
  },
  {
   "ordem": 480,
   "opcao": "Comandante da 7ª CIBM - Sumé (Maj Kellen)",
   "cargo": "Comandante da 7ª Companhia Independente de Bombeiro Militar",
   "nome": "Maj QOEM Kellen Sueli Barbosa Aires",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhora Major"
  },
  {
   "ordem": 490,
   "opcao": "Comandante da 10ª CIBM - Cuité (Maj Lucas)",
   "cargo": "Comandante da 10ª Companhia Independente de Bombeiro Militar",
   "nome": "Maj QOEM Luã Lucas Felizardo Rodrigues",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Major"
  },
  {
   "ordem": 500,
   "opcao": "Comandante da 8ª CIBM - Juazeirinho (Cap Neto)",
   "cargo": "Comandante da 8ª Companhia Independente de Bombeiro Militar",
   "nome": "Cap QOEM Manoel Henriques Sobrinho Neto",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Capitão"
  },
  {
   "ordem": 510,
   "opcao": "Comandante da 11ª CIBM (Cap Valdir)",
   "cargo": "Comandante da 11ª Companhia Independente de Bombeiro Militar",
   "nome": "Cap QOEM Valdir Fernandes da Silva",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Capitão"
  },
  {
   "ordem": 520,
   "opcao": "Chefe da SCI do Aeroporto de Campina Grande (Ten Wescley)",
   "cargo": "Chefe da Seção Contra Incêndio do Aeroporto de Campina Grande",
   "nome": "1º Ten QOE Paulo Wescley da Silva",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor Tenente"
  },
  {
   "ordem": 530,
   "opcao": "Superintendente da PB Saúde",
   "cargo": "Superintendente da PB Saúde",
   "nome": "Cícero Ludgero Alcindo de Melo",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor"
  },
  {
   "ordem": 540,
   "opcao": "Superintendente do Hospital de Trauma de Campina Grande",
   "cargo": "Superintendente do Hospital de Trauma de Campina Grande",
   "nome": "William Silva Lucena",
-  "tipo": "Única"
+  "tipo": "Única",
+  "tratamento": "Senhor"
  },
  {
   "ordem": 900,
   "opcao": "Agraciado: Lucílio José dos Santos (CAGEPA)",
   "cargo": "Gerente Regional da CAGEPA em Campina Grande",
   "nome": "Lucílio José dos Santos",
-  "tipo": "Agraciado"
+  "tipo": "Agraciado",
+  "tratamento": "Senhor"
  },
  {
   "ordem": 910,
   "opcao": "Agraciado: Paulo Roberto Meira (Secretaria da Administração)",
   "cargo": "Gerente de Pagamento da Secretaria de Estado da Administração",
   "nome": "Paulo Roberto Meira",
-  "tipo": "Agraciado"
+  "tipo": "Agraciado",
+  "tratamento": "Senhor"
  },
  {
   "ordem": 920,
   "opcao": "Agraciada: Sueine Caldas da Silva (SUPLAN)",
   "cargo": "Engenheira Civil da SUPLAN",
   "nome": "Sueine Caldas da Silva",
-  "tipo": "Agraciado"
+  "tipo": "Agraciado",
+  "tratamento": "Senhora"
  },
  {
   "ordem": 930,
   "opcao": "Agraciado: Erveton Victor Silva de Souza (Engenheiro Civil)",
   "cargo": "Engenheiro Civil",
   "nome": "Erveton Victor Silva de Souza",
-  "tipo": "Agraciado"
+  "tipo": "Agraciado",
+  "tratamento": "Senhor"
  },
  {
   "ordem": 940,
   "opcao": "Agraciado: Lucas de Medeiros Pereira (TRE-PB)",
   "cargo": "Assessor de Cerimonial do TRE-PB",
   "nome": "Lucas de Medeiros Pereira",
-  "tipo": "Agraciado"
+  "tipo": "Agraciado",
+  "tratamento": "Senhor"
  },
  {
   "ordem": 950,
   "opcao": "Agraciado: Ricardo Cândido do Nascimento (Garden Hotel)",
   "cargo": "Gerente do Garden Hotel",
   "nome": "Ricardo Cândido do Nascimento",
-  "tipo": "Agraciado"
+  "tipo": "Agraciado",
+  "tratamento": "Senhor"
  },
  {
   "ordem": 960,
   "opcao": "Agraciado: Eduardo Marcius Araújo de Carvalho (SECOM-PB)",
   "cargo": "Assessor de Eventos da SECOM-PB",
   "nome": "Eduardo Marcius Araújo de Carvalho",
-  "tipo": "Agraciado"
+  "tipo": "Agraciado",
+  "tratamento": "Senhor"
  }
 ];
 
@@ -476,13 +561,21 @@ export const MEDALHAS = [
  {
   "n": 6,
   "medalha": "Serviços Distintos (militares)",
+  "posto": "Maj CBM São Paulo",
+  "nome": "Leandro Viana da Hora",
+  "guerra": "MAJ LEANDRO DA HORA",
+  "cargo": 155
+ },
+ {
+  "n": 7,
+  "medalha": "Serviços Distintos (militares)",
   "posto": "Cap QOEM",
   "nome": "Priscilla Karla Marques Paiva Lemos",
   "guerra": "CAP PRISCILLA",
   "cargo": null
  },
  {
-  "n": 7,
+  "n": 8,
   "medalha": "Serviços Distintos (militares)",
   "posto": "1º Ten QOEM",
   "nome": "Bárbara Ellen Barbosa de Araújo",
@@ -490,7 +583,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 8,
+  "n": 9,
   "medalha": "Serviços Distintos (militares)",
   "posto": "1º Ten QOE",
   "nome": "Alberto Gomes do Nascimento",
@@ -498,7 +591,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 9,
+  "n": 10,
   "medalha": "Serviços Distintos (militares)",
   "posto": "1º Ten GMR",
   "nome": "Laelson Silva",
@@ -506,7 +599,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 10,
+  "n": 11,
   "medalha": "Serviços Distintos (militares)",
   "posto": "2º Ten QOEM",
   "nome": "Tiago Henriques Ferreira de Oliveira",
@@ -514,7 +607,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 11,
+  "n": 12,
   "medalha": "Serviços Distintos (militares)",
   "posto": "2º Ten QOEM",
   "nome": "João Victor Maia Paz",
@@ -522,7 +615,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 12,
+  "n": 13,
   "medalha": "Serviços Distintos (militares)",
   "posto": "2º Sgt QPC",
   "nome": "Talles Henrique da Silva Vicente",
@@ -530,7 +623,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 13,
+  "n": 14,
   "medalha": "Serviços Distintos (militares)",
   "posto": "3º Sgt QPC",
   "nome": "Emanuel Fernando da Silva",
@@ -538,7 +631,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 14,
+  "n": 15,
   "medalha": "Serviços Distintos (militares)",
   "posto": "3º Sgt QPC",
   "nome": "Antonio Gustavo Ferreira",
@@ -546,7 +639,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 15,
+  "n": 16,
   "medalha": "Serviços Distintos (civis)",
   "posto": "Gerente Regional da CAGEPA (Campina Grande)",
   "nome": "Lucílio José dos Santos",
@@ -554,7 +647,7 @@ export const MEDALHAS = [
   "cargo": 900
  },
  {
-  "n": 16,
+  "n": 17,
   "medalha": "Serviços Distintos (civis)",
   "posto": "Gerente de Pagamento da Secretaria de Estado da Administração",
   "nome": "Paulo Roberto Meira",
@@ -562,7 +655,7 @@ export const MEDALHAS = [
   "cargo": 910
  },
  {
-  "n": 17,
+  "n": 18,
   "medalha": "Serviços Distintos (civis)",
   "posto": "Superintendente da PB Saúde",
   "nome": "Cícero Ludgero Alcindo de Melo",
@@ -570,7 +663,7 @@ export const MEDALHAS = [
   "cargo": 530
  },
  {
-  "n": 18,
+  "n": 19,
   "medalha": "Serviços Distintos (civis)",
   "posto": "Engenheira Civil da SUPLAN",
   "nome": "Sueine Caldas da Silva",
@@ -578,7 +671,7 @@ export const MEDALHAS = [
   "cargo": 920
  },
  {
-  "n": 19,
+  "n": 20,
   "medalha": "Serviços Distintos (civis)",
   "posto": "Engenheiro Civil",
   "nome": "Erveton Victor Silva de Souza",
@@ -586,7 +679,7 @@ export const MEDALHAS = [
   "cargo": 930
  },
  {
-  "n": 20,
+  "n": 21,
   "medalha": "Serviços Distintos (civis)",
   "posto": "Assessor de Cerimonial do TRE-PB",
   "nome": "Lucas de Medeiros Pereira",
@@ -594,7 +687,7 @@ export const MEDALHAS = [
   "cargo": 940
  },
  {
-  "n": 21,
+  "n": 22,
   "medalha": "Serviços Distintos (civis)",
   "posto": "Superintendente do Hospital de Trauma de Campina Grande",
   "nome": "William Silva Lucena",
@@ -602,7 +695,7 @@ export const MEDALHAS = [
   "cargo": 540
  },
  {
-  "n": 22,
+  "n": 23,
   "medalha": "Valor Bombeiro Militar 10 anos",
   "posto": "1º Ten QOEM",
   "nome": "Crislaine Macedo Trajano",
@@ -610,7 +703,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 23,
+  "n": 24,
   "medalha": "Valor Bombeiro Militar 10 anos",
   "posto": "3º Sgt QPC",
   "nome": "Flavio Batista de Vasconcelos",
@@ -618,7 +711,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 24,
+  "n": 25,
   "medalha": "Valor Bombeiro Militar 10 anos",
   "posto": "3º Sgt QPC",
   "nome": "Olavo Rei Filho de Queiroz",
@@ -626,7 +719,23 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 25,
+  "n": 26,
+  "medalha": "Valor Bombeiro Militar 20 anos",
+  "posto": "TC QOEM",
+  "nome": "Paulo Eduardo de Melo Guimarães",
+  "guerra": "TC EDUARDO",
+  "cargo": null
+ },
+ {
+  "n": 27,
+  "medalha": "Valor Bombeiro Militar 20 anos",
+  "posto": "TC QOEM",
+  "nome": "Viviclea Aneyronis de Oliveira Soares",
+  "guerra": "TC VIVICLEA",
+  "cargo": null
+ },
+ {
+  "n": 28,
   "medalha": "Valor Bombeiro Militar 20 anos",
   "posto": "Cap QOE",
   "nome": "Cícero Gonçalves da Silva",
@@ -634,7 +743,15 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 26,
+  "n": 29,
+  "medalha": "Valor Bombeiro Militar 20 anos",
+  "posto": "1º Ten QOE",
+  "nome": "Deivison José Xavier da Silva",
+  "guerra": "TEN DEIVISON",
+  "cargo": null
+ },
+ {
+  "n": 30,
   "medalha": "Valor Bombeiro Militar 20 anos",
   "posto": "1º Ten QOE",
   "nome": "Walter Gomes de Sousa",
@@ -642,7 +759,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 27,
+  "n": 31,
   "medalha": "Valor Bombeiro Militar 30 anos",
   "posto": "1º Sgt GMR",
   "nome": "Carlos Alberto Belo da Silva",
@@ -650,7 +767,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 28,
+  "n": 32,
   "medalha": "Mérito do Instrutor Sgt Alexandre Loureiro Júnior",
   "posto": "Cap QOEM",
   "nome": "Valdir Fernandes da Silva",
@@ -658,7 +775,7 @@ export const MEDALHAS = [
   "cargo": 510
  },
  {
-  "n": 29,
+  "n": 33,
   "medalha": "Mérito do Instrutor Sgt Alexandre Loureiro Júnior",
   "posto": "1º Ten QOEM",
   "nome": "Paulo Wescley da Silva",
@@ -666,7 +783,7 @@ export const MEDALHAS = [
   "cargo": 520
  },
  {
-  "n": 30,
+  "n": 34,
   "medalha": "Brasão Praça Mais Distinta",
   "posto": "1º Sgt QPC",
   "nome": "Gilberto Ferreira de Melo",
@@ -674,7 +791,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 31,
+  "n": 35,
   "medalha": "Brasão Praça Mais Distinta",
   "posto": "2º Sgt QPC",
   "nome": "Gerônimo Eduardo Pereira da Silva",
@@ -682,7 +799,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 32,
+  "n": 36,
   "medalha": "Brasão Praça Mais Distinta",
   "posto": "3º Sgt QPC",
   "nome": "Hiago Santos Lima",
@@ -690,7 +807,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 33,
+  "n": 37,
   "medalha": "Brasão Praça Mais Distinta",
   "posto": "3º Sgt QPC",
   "nome": "Bruno Rafael Fernandes Dantas",
@@ -698,7 +815,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 34,
+  "n": 38,
   "medalha": "Brasão Praça Mais Distinta",
   "posto": "3º Sgt QPC",
   "nome": "Rodrigo Alexandre de Araújo",
@@ -706,7 +823,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 35,
+  "n": 39,
   "medalha": "Mérito Pessoal (militares)",
   "posto": "TC QOEM",
   "nome": "Antônio da Silveira",
@@ -714,7 +831,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 36,
+  "n": 40,
   "medalha": "Mérito Pessoal (militares)",
   "posto": "Maj QOEM",
   "nome": "Mário Germano Estelita Lins",
@@ -722,7 +839,7 @@ export const MEDALHAS = [
   "cargo": 470
  },
  {
-  "n": 37,
+  "n": 41,
   "medalha": "Mérito Pessoal (militares)",
   "posto": "Maj QOEM",
   "nome": "Marcos Guedes do Nascimento",
@@ -730,7 +847,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 38,
+  "n": 42,
   "medalha": "Mérito Pessoal (militares)",
   "posto": "Cap QOEM",
   "nome": "Avlanfranci Barbosa Marcelino",
@@ -738,7 +855,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 39,
+  "n": 43,
   "medalha": "Mérito Pessoal (militares)",
   "posto": "1º Ten QOEM",
   "nome": "Cledison Sousa Silva",
@@ -746,7 +863,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 40,
+  "n": 44,
   "medalha": "Mérito Pessoal (militares)",
   "posto": "1º Ten QOE",
   "nome": "Clemilson Sousa Silva",
@@ -754,7 +871,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 41,
+  "n": 45,
   "medalha": "Mérito Pessoal (militares)",
   "posto": "1º Sgt QPC",
   "nome": "Adailton Claudino da Silva",
@@ -762,7 +879,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 42,
+  "n": 46,
   "medalha": "Mérito Pessoal (militares)",
   "posto": "1º Sgt QPC",
   "nome": "Marinaldo José da Silva",
@@ -770,7 +887,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 43,
+  "n": 47,
   "medalha": "Mérito Pessoal (militares)",
   "posto": "1º Sgt QPC",
   "nome": "Fransueli de Freitas Pereira",
@@ -778,7 +895,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 44,
+  "n": 48,
   "medalha": "Mérito Pessoal (militares)",
   "posto": "1º Sgt GMR",
   "nome": "Joaquim Araujo Costa",
@@ -786,7 +903,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 45,
+  "n": 49,
   "medalha": "Mérito Pessoal (civis)",
   "posto": "Gerente do Garden Hotel",
   "nome": "Ricardo Cândido do Nascimento",
@@ -794,7 +911,7 @@ export const MEDALHAS = [
   "cargo": 950
  },
  {
-  "n": 46,
+  "n": 50,
   "medalha": "Mérito Pessoal (civis)",
   "posto": "Assessor de Eventos da SECOM-PB",
   "nome": "Eduardo Marcius Araújo de Carvalho",
@@ -802,7 +919,7 @@ export const MEDALHAS = [
   "cargo": 960
  },
  {
-  "n": 47,
+  "n": 51,
   "medalha": "Láurea de Destaque Operacional, série Ouro",
   "posto": "TC QOEM",
   "nome": "José Antônio Ferreira da Rocha Silva",
@@ -810,7 +927,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 48,
+  "n": 52,
   "medalha": "Láurea de Destaque Operacional, série Prata",
   "posto": "Maj QOEM",
   "nome": "Kellen Sueli Barbosa Aires",
@@ -818,7 +935,7 @@ export const MEDALHAS = [
   "cargo": 480
  },
  {
-  "n": 49,
+  "n": 53,
   "medalha": "Láurea de Destaque Operacional, série Prata",
   "posto": "Maj QOEM",
   "nome": "Eliude Bruno Freitas Santiago",
@@ -826,7 +943,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 50,
+  "n": 54,
   "medalha": "Láurea de Destaque Operacional, série Prata",
   "posto": "Maj QOEM",
   "nome": "Luã Lucas Felizardo Rodrigues",
@@ -834,7 +951,7 @@ export const MEDALHAS = [
   "cargo": 490
  },
  {
-  "n": 51,
+  "n": 55,
   "medalha": "Láurea de Destaque Operacional, série Bronze",
   "posto": "1º Ten QOEM",
   "nome": "Victor Galvão Ribeiro de Araújo",
@@ -842,7 +959,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 52,
+  "n": 56,
   "medalha": "Láurea de Destaque Operacional, série Ouro",
   "posto": "2º Sgt BM",
   "nome": "Anderson de Souto Diniz",
@@ -850,7 +967,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 53,
+  "n": 57,
   "medalha": "Láurea de Destaque Operacional, série Prata",
   "posto": "3º Sgt QPC",
   "nome": "Eduardo Farias de Albuquerque",
@@ -858,7 +975,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 54,
+  "n": 58,
   "medalha": "Láurea de Destaque Operacional, série Prata",
   "posto": "3º Sgt QPC",
   "nome": "Edigar Alves de Araújo",
@@ -866,7 +983,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 55,
+  "n": 59,
   "medalha": "Láurea de Destaque Operacional, série Prata",
   "posto": "3º Sgt QPC",
   "nome": "Janiel Célio dos Santos",
@@ -874,7 +991,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 56,
+  "n": 60,
   "medalha": "Láurea do Mérito Disciplinar, série Bronze",
   "posto": "ST QPC",
   "nome": "José Eugênio dos Santos Alves",
@@ -882,7 +999,7 @@ export const MEDALHAS = [
   "cargo": null
  },
  {
-  "n": 57,
+  "n": 61,
   "medalha": "Láurea do Mérito Disciplinar, série Bronze",
   "posto": "3º Sgt QPC",
   "nome": "Manoel José de Almeida Neto",

@@ -2,14 +2,19 @@
 // Os modelos "completa", "medalhas" e "cartoes" funcionam mesmo sem internet (usam os dados do CSV).
 // O modelo "presentes" usa as chegadas registradas no app (precisa de conexão).
 import {
-  iniciar, ouvirTudo, CARGOS, esc, $, hora,
-  calcularNominata, chegadasPorCargo, statusMedalha, gruposMedalhas, nomePrevisto, nomeAgraciado
+  iniciar, ouvirTudo, CARGOS, esc, $, hora, db, ref, onValue,
+  calcularNominata, chegadasPorCargo, statusMedalha, gruposMedalhas, nomePrevisto, nomeAgraciado, estadoGuardado
 } from "./comum.js";
 import { EVENTO } from "./config.js";
 
 const DATA_EVENTO = "14 de dezembro de 2026 · 14h · Garden Hotel, Campina Grande-PB";
-let estado = { chegadas: {}, medalhas: {}, cargosEdit: {} };
+// Começa com os últimos dados guardados neste aparelho: assim dá para imprimir
+// mesmo se a página for aberta conectada só à rede da impressora (sem internet).
+let estado = estadoGuardado();
 let conectado = false;
+let jaRecebeu = false;
+const temGuardado = () => estado.em > 0;
+const horaGuardada = () => new Date(estado.em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 const params = new URLSearchParams(location.search);
 let tipo = params.get("tipo") || "presentes";
 
@@ -27,15 +32,19 @@ const agora = () => new Date().toLocaleString("pt-BR", { day: "2-digit", month: 
 
 // ---------- Nominata dos presentes (ao vivo) ----------
 function htmlPresentes() {
-  if (!conectado) return cabecalho("Nominata") + `<p class="aviso nao-imprimir">Conectando ao banco de dados…
+  if (!conectado && !temGuardado()) return cabecalho("Nominata") + `<p class="aviso nao-imprimir">Conectando ao banco de dados…
     Este modelo precisa de internet. Sem internet, use a "Nominata completa (para marcar)".</p>`;
   const lista = calcularNominata(estado.chegadas);
   const pendentes = lista.filter(c => c.atencao).length;
-  return cabecalho("Nominata", `Autoridades presentes: <b>${lista.length}</b> · gerada em ${agora()}`) +
+  const quando = conectado ? `gerada em ${agora()}` : `situação às ${horaGuardada()}`;
+  return cabecalho("Nominata", `Autoridades presentes: <b>${lista.length}</b> · ${quando}`) +
+    (conectado ? "" : `<p class="aviso nao-imprimir">⚠ Sem conexão: mostrando os dados guardados neste computador às ${horaGuardada()}.
+      Quem chegou depois disso não aparece.</p>`) +
     (pendentes ? `<p class="aviso nao-imprimir">⚠ ${pendentes} registro(s) com alerta amarelo (fora da lista ou possível duplicidade).
       Confira na Admin antes de imprimir para entregar às autoridades.</p>` : "") +
     (lista.length ? `<ol class="nominata">${lista.map(c => `
       <li>
+        ${c.tratamento ? `<div class="n-trat">${esc(c.tratamento)}</div>` : ""}
         <div class="n-nome">${esc(c.nome)}${c.representando ? "," : ""}</div>
         <div class="n-cargo">${esc(c.leitura)}</div>
       </li>`).join("")}</ol>` : `<p class="vazio">Nenhuma autoridade registrada ainda.</p>`);
@@ -55,7 +64,7 @@ function htmlCompleta() {
         <tr${k ? ' class="cont"' : ""}>
           <td class="c-num">${k ? "" : i}</td>
           <td class="c-box">☐</td>
-          <td class="c-cargo">${k ? "" : `<b>${esc(c.cargo)}</b>${c.tipo === "Várias" ? ' <span class="varias">(pode haver mais de um)</span>' : ""}`}</td>
+          <td class="c-cargo">${k ? "" : `${c.tratamento ? `<span class="n-trat">${esc(c.tratamento)}</span><br>` : ""}<b>${esc(c.cargo)}</b>${c.tipo === "Várias" ? ' <span class="varias">(pode haver mais de um)</span>' : ""}`}</td>
           <td class="c-nome">${nome && !k ? esc(nome) : '<span class="linha"></span>'}</td>
           <td class="c-rep"><span class="linha"></span></td>
         </tr>`;
@@ -77,7 +86,7 @@ function MEDALHAS_TEM_SITUACAO(porCargo) {
 }
 function htmlMedalhas() {
   const porCargo = chegadasPorCargo(estado.chegadas);
-  const temDados = conectado && MEDALHAS_TEM_SITUACAO(porCargo);
+  const temDados = (conectado || temGuardado()) && MEDALHAS_TEM_SITUACAO(porCargo);
   const nomes = { presente: "Presente", representado: "Representado", ausente: "AUSENTE – pular", pendente: "" };
   let html = "";
   for (const g of gruposMedalhas()) {
@@ -96,7 +105,7 @@ function htmlMedalhas() {
     }
   }
   return cabecalho("Medalhas – ordem de entrega",
-      temDados ? `Situação registrada no app até ${agora()}` : "Marque à mão a situação de cada agraciado") + `
+      temDados ? `Situação registrada no app até ${conectado ? agora() : horaGuardada()}` : "Marque à mão a situação de cada agraciado") + `
     <table class="tabela">
       <thead><tr><th>Nº</th><th>Agraciado</th><th>Situação</th><th>Representante (se houver)</th></tr></thead>
       <tbody>${html}</tbody>
@@ -160,15 +169,26 @@ $("#btnImprimir").addEventListener("click", () => window.print());
 
 render();   // desenha já com os dados do CSV (funciona sem internet)
 
-try {
-  $("#status").textContent = "Conectando…";
-  await iniciar();
-  ouvirTudo(s => {
-    estado = s;
-    conectado = true;
-    $("#status").textContent = "Dados ao vivo ✓";
-    render();
-  });
-} catch {
-  $("#status").textContent = "Sem conexão: usando os dados do CSV";
-}
+$("#status").textContent = temGuardado() ? `Conectando… (mostrando dados de ${horaGuardada()})` : "Conectando…";
+await iniciar();
+ouvirTudo(s => {
+  estado = { ...s, em: Date.now() };
+  conectado = true;
+  jaRecebeu = true;
+  $("#status").textContent = "Dados ao vivo ✓";
+  render();
+});
+// Se a conexão cair (por exemplo, ao trocar para a rede da impressora), a página
+// continua com os dados que já tinha e avisa a hora deles.
+
+onValue(ref(db, ".info/connected"), snap => {
+  if (snap.val() === true) {
+    if (jaRecebeu && !conectado) { conectado = true; $("#status").textContent = "Dados ao vivo ✓"; render(); }
+    return;
+  }
+  if (!conectado) return;
+  conectado = false;
+  estado = { ...estado, em: Date.now() };
+  $("#status").textContent = `Sem conexão: dados de ${horaGuardada()}`;
+  render();
+});

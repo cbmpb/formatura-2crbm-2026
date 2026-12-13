@@ -12,6 +12,11 @@ import { CARGOS, MEDALHAS } from "./data.js";
 
 export { ref, onValue, push, set, update, remove, serverTimestamp, CARGOS, MEDALHAS };
 
+// Guarda as telas no aparelho para abrirem mesmo sem internet (ver sw.js)
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(err => console.warn("Service worker não registrado", err));
+}
+
 const app = initializeApp(firebaseConfig);
 export const db = getDatabase(app);
 const auth = getAuth(app);
@@ -41,12 +46,53 @@ export function toast(msg) {
   setTimeout(() => t.remove(), 2500);
 }
 
-// Grava sem esperar a confirmação do servidor (funciona offline: envia quando a internet voltar)
-export function gravar(promessa) {
-  promessa.catch(err => {
+// ---------- gravação com fila guardada no aparelho ----------
+// Cada gravação fica guardada no aparelho até o servidor confirmar. Se a página for
+// recarregada ou fechada sem internet, ela é reenviada na próxima abertura.
+// Reenviar é seguro: set/update/remove no mesmo caminho dão o mesmo resultado.
+const CHAVE_FILA = "filaGravacoes";
+const VALIDADE_FILA = 12 * 60 * 60 * 1000;   // descarta pendências com mais de 12 h
+const lerFila = () => { try { return JSON.parse(localStorage.getItem(CHAVE_FILA)) || []; } catch { return []; } };
+const salvarFila = f => localStorage.setItem(CHAVE_FILA, JSON.stringify(f));
+const ouvintesFila = new Set();
+const avisarFila = () => ouvintesFila.forEach(fn => fn(lerFila().length));
+export const pendentes = () => lerFila().length;
+export function aoMudarFila(fn) { ouvintesFila.add(fn); }
+
+function executar(item) {
+  const r = ref(db, item.caminho);
+  const p = item.op === "set" ? set(r, item.dados)
+          : item.op === "update" ? update(r, item.dados)
+          : remove(r);
+  p.then(() => {
+    salvarFila(lerFila().filter(x => x.id !== item.id));
+    avisarFila();
+  }).catch(err => {
     console.error(err);
+    salvarFila(lerFila().filter(x => x.id !== item.id));
+    avisarFila();
     alert("O servidor recusou a gravação:\n" + err.message);
   });
+}
+
+// gravar("set" | "update" | "remove", "chegadas/abc", dados)
+export function gravar(op, caminho, dados = null) {
+  const item = { id: Math.random().toString(36).slice(2) + Date.now().toString(36), op, caminho, dados, em: Date.now() };
+  salvarFila([...lerFila(), item]);
+  avisarFila();
+  // Antes do login, só guarda: o envio acontece quando o login terminar (reenviarPendentes)
+  if (autenticado) executar(item);
+}
+
+// Nova chave para um registro (gerada no aparelho, funciona sem internet)
+export function novaChave(caminho) { return push(ref(db, caminho)).key; }
+
+function reenviarPendentes() {
+  const agora = Date.now();
+  const fila = lerFila().filter(x => agora - x.em < VALIDADE_FILA);
+  salvarFila(fila);
+  avisarFila();
+  fila.forEach(executar);
 }
 
 // Nome de quem usa o aparelho (perguntado na primeira vez)
@@ -99,19 +145,28 @@ function montarIndicadorConexao() {
   el.className = "conexao conectando";
   el.textContent = "Conectando…";
   document.body.appendChild(el);
+  let online = false;
   let jaConectou = false;
-  onValue(ref(db, ".info/connected"), snap => {
-    if (snap.val() === true) {
-      jaConectou = true;
+  const desenhar = () => {
+    const n = pendentes();
+    const espera = n ? ` ${n} registro(s) aguardando envio.` : "";
+    if (online) {
       el.className = "conexao online";
-      el.textContent = "● Online";
+      el.textContent = n ? `● Online · enviando ${n}…` : "● Online";
     } else {
       el.className = "conexao offline";
-      el.textContent = jaConectou
-        ? "⚠ Sem conexão: o que for registrado será enviado quando a internet voltar. Não feche a página."
+      el.textContent = jaConectou || n
+        ? `⚠ Sem conexão: o que for registrado fica guardado e é enviado quando a internet voltar.${espera}`
         : "Conectando…";
     }
+  };
+  onValue(ref(db, ".info/connected"), snap => {
+    online = snap.val() === true;
+    if (online) jaConectou = true;
+    desenhar();
   });
+  aoMudarFila(desenhar);
+  desenhar();
 }
 
 // ---------- PIN ----------
@@ -149,26 +204,43 @@ function pedirPin(tipo) {
 
 // ---------- inicialização de cada tela ----------
 // pin: "admin" | null
+// Nunca trava a tela: se não houver internet, tenta de novo a cada 5 s.
+// Quem já entrou uma vez continua conectado (o login fica guardado no aparelho).
+let autenticado = false;
+export const estaAutenticado = () => autenticado;
 export async function iniciar({ pin = null } = {}) {
   montarIndicadorConexao();
   if (pin) await pedirPin(pin);
-  await new Promise((resolve, reject) => {
-    const parar = onAuthStateChanged(auth, user => {
-      if (user) { parar(); resolve(); }
-    });
-    signInAnonymously(auth).catch(err => {
-      console.error(err);
-      alert("Não foi possível conectar ao Firebase (login anônimo).\n" + err.message);
-      reject(err);
-    });
-  });
+  try { await auth.authStateReady(); } catch {}
+  while (!auth.currentUser) {
+    try { await signInAnonymously(auth); }
+    catch (err) { console.warn("Login anônimo falhou; nova tentativa em 5 s", err); await new Promise(r => setTimeout(r, 5000)); }
+  }
+  autenticado = true;
+  reenviarPendentes();
 }
 
 // ---------- dados ao vivo ----------
 // Chama callback({ chegadas, medalhas, cargosEdit }) sempre que algo mudar.
+// Guarda a última versão no aparelho: se a página abrir sem internet, mostra o que havia.
+const CHAVE_ESTADO = "ultimoEstado";
+export function estadoGuardado() {
+  try {
+    const g = JSON.parse(localStorage.getItem(CHAVE_ESTADO));
+    if (g && Date.now() - g.em < VALIDADE_FILA) return { chegadas: g.chegadas || {}, medalhas: g.medalhas || {}, cargosEdit: g.cargosEdit || {}, em: g.em };
+  } catch {}
+  return { chegadas: {}, medalhas: {}, cargosEdit: {}, em: 0 };
+}
 export function ouvirTudo(callback) {
-  const estado = { chegadas: {}, medalhas: {}, cargosEdit: {} };
-  const avisar = () => callback(estado);
+  const estado = estadoGuardado();
+  let guardar = null;
+  const avisar = () => {
+    callback(estado);
+    clearTimeout(guardar);
+    guardar = setTimeout(() => {
+      try { localStorage.setItem(CHAVE_ESTADO, JSON.stringify({ ...estado, em: Date.now() })); } catch {}
+    }, 500);
+  };
   onValue(ref(db, "chegadas"), s => { estado.chegadas = s.val() || {}; avisar(); });
   onValue(ref(db, "medalhas"), s => { estado.medalhas = s.val() || {}; avisar(); });
   onValue(ref(db, "cargos"), s => { estado.cargosEdit = s.val() || {}; avisar(); });
@@ -203,8 +275,18 @@ export function cargoLeitura(c) {
   const cargo = CARGO_POR_ORDEM.get(c.cargo);
   let txt = cargo ? cargo.cargo : "";
   if (c.complemento) txt += " – " + c.complemento;
-  if (c.representando) txt = "representando o(a) " + txt;
+  if (c.representando) {
+    const trat = cargo?.tratamento || "";
+    const art = /\(a\)/.test(trat) || !trat ? "o(a)" : /^(Excelentíssima|Senhora|Magnífica)/.test(trat) ? "a" : "o";
+    txt = `representando ${art} ${trat ? trat + " " : ""}${txt}`;
+  }
   return txt;
+}
+
+// Pronome de tratamento a ler antes do nome (só quando a própria autoridade está presente)
+export function tratamentoDe(c) {
+  if (c.outro || c.representando) return "";
+  return CARGO_POR_ORDEM.get(c.cargo)?.tratamento || "";
 }
 
 // Nominata (para o Speaker): só quem chegou e não é Agraciado.
@@ -229,6 +311,7 @@ export function calcularNominata(chegadas) {
       ...c,
       posicao: c.ordemManual ?? cargo?.ordem ?? 9999,
       leitura: cargoLeitura(c),
+      tratamento: tratamentoDe(c),
       atencao: c.outro ? "Registro fora da lista" : duplicado ? "Possível duplicidade" : null,
       // selo de medalha só quando a própria autoridade (não representante) está presente
       medalhas: !c.outro && !c.representando ? (medalhaPorCargo.get(c.cargo) || []) : []

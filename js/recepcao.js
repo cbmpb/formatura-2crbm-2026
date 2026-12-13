@@ -3,7 +3,7 @@ import {
   iniciar, ouvirTudo, db, ref, push, update, remove, serverTimestamp,
   CARGOS, CARGO_POR_ORDEM, esc, normalizar, hora, $, idAparelho,
   nomePrevisto, listaChegadas, chegadasPorCargo, cargoLeitura, toast, gravar,
-  nomeCerimonialista, pedirCerimonialista
+  nomeCerimonialista, pedirCerimonialista, novaChave, estadoGuardado
 } from "./comum.js";
 
 const meuId = idAparelho();
@@ -116,7 +116,7 @@ function opcoesEncaixe(selecionado) {
   let html = `<option value="1">No início da nominata</option>`;
   for (const c of CARGOS) {
     if (c.tipo === "Agraciado") continue;
-    const v = c.ordem + 5;
+    const v = c.ordem + 0.5;   // fica entre este cargo e o próximo
     html += `<option value="${v}" ${v === selecionado ? "selected" : ""}>Depois de: ${esc(c.opcao)}</option>`;
   }
   html += `<option value="899" ${selecionado === 899 || selecionado == null ? "selected" : ""}>No final da nominata</option>`;
@@ -242,13 +242,18 @@ function abrirJanela({ cargo: ordemCargo, outro = false, registro = null }) {
     }
 
     if (editando) {
-      gravar(update(ref(db, "chegadas/" + registro.id), dados));
+      if (!estado.chegadas[registro.id]) {
+        alert("Este registro foi apagado por outro aparelho (Admin).\nSe a autoridade chegou, registre de novo pelo cartão.");
+        ov.remove();
+        return;
+      }
+      gravar("update", "chegadas/" + registro.id, dados);
       toast("Alterações salvas ✓");
     } else {
       dados.cerimonialista = nomeCerimonialista();
       dados.dispositivo = meuId;
       dados.hora = serverTimestamp();
-      gravar(push(ref(db, "chegadas"), dados));
+      gravar("set", "chegadas/" + novaChave("chegadas"), dados);
       toast("Chegada registrada ✓");
     }
     ov.remove();
@@ -289,15 +294,17 @@ $("#listaMeus").addEventListener("click", e => {
     const r = estado.chegadas[df.dataset.desfazer];
     if (!r) return;
     if (confirm(`Desfazer o registro de "${r.nome}"?\n\nEle sai da nominata do speaker.`)) {
-      gravar(remove(ref(db, "chegadas/" + df.dataset.desfazer)));
+      gravar("remove", "chegadas/" + df.dataset.desfazer);
       toast("Registro desfeito");
     }
   }
 });
 
 // ---------- início ----------
+// Mostra os cartões na hora (com os últimos dados guardados), antes mesmo de conectar
 atualizarBotaoCerimonialista();
-await iniciar();
-if (!nomeCerimonialista()) { await pedirCerimonialista(true); atualizarBotaoCerimonialista(); }
-ouvirTudo(s => { estado = s; render(); });
+estado = estadoGuardado();
 render();
+if (!nomeCerimonialista()) { await pedirCerimonialista(true); atualizarBotaoCerimonialista(); }
+await iniciar();
+ouvirTudo(s => { estado = s; render(); });

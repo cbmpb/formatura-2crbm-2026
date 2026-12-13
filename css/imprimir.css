@@ -31,6 +31,7 @@ body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color: #000; margin:
 .nominata { margin: 0; padding-left: 2.2em; font-size: 13pt; }
 .nominata li { padding: 5px 0; border-bottom: 1px solid #ddd; page-break-inside: avoid; }
 .n-nome { font-weight: 700; font-size: 14pt; }
+.n-trat { font-size: 10pt; font-style: italic; color: #990000; }
 .n-cargo { font-size: 12pt; }
 
 /* Tabelas (nominata completa e medalhas) */

@@ -25,9 +25,11 @@ function renderResumo() {
 // ---------- todas as chegadas ----------
 function renderChegadas() {
   const lista = listaChegadas(estado.chegadas).sort((a, b) => (b.hora || 0) - (a.hora || 0));
+  const alerta = new Map(calcularNominata(estado.chegadas).filter(n => n.atencao).map(n => [n.id, n.atencao]));
   $("#chegadas").innerHTML = lista.length ? lista.map(r => `
-    <div class="item-admin">
+    <div class="item-admin${alerta.has(r.id) ? " com-alerta" : ""}">
       <div style="flex:1;min-width:0">
+        ${alerta.has(r.id) ? `<div class="alerta-admin">⚠ ${esc(alerta.get(r.id))}</div>` : ""}
         <b>${esc(r.nome)}</b>
         <div class="detalhe">${esc(cargoLeitura(r))}</div>
         <div class="detalhe">${hora(r.hora)} · por ${esc(r.cerimonialista || "?")}</div>
@@ -41,7 +43,7 @@ $("#chegadas").addEventListener("click", e => {
   if (!b) return;
   const r = estado.chegadas[b.dataset.apagar];
   if (r && confirm(`Apagar o registro de "${r.nome}"?`)) {
-    gravar(remove(ref(db, "chegadas/" + b.dataset.apagar)));
+    gravar("remove", "chegadas/" + b.dataset.apagar);
     toast("Registro apagado");
   }
 });
@@ -75,13 +77,13 @@ $("#cargos").addEventListener("click", e => {
     const ordem = Number(s.dataset.salvar);
     const valor = $(`input[data-cargo="${ordem}"]`).value.trim();
     const cargo = CARGO_POR_ORDEM.get(ordem);
-    if (valor === cargo.nome) gravar(remove(ref(db, "cargos/" + ordem)));
-    else gravar(set(ref(db, "cargos/" + ordem), { nome: valor }));
+    if (valor === cargo.nome) gravar("remove", "cargos/" + ordem);
+    else gravar("set", "cargos/" + ordem, { nome: valor });
     toast("Nome previsto salvo ✓");
     s.blur();
     renderCargos();
   } else if (r) {
-    gravar(remove(ref(db, "cargos/" + r.dataset.restaurar)));
+    gravar("remove", "cargos/" + r.dataset.restaurar);
     toast("Nome original restaurado");
   }
 });
@@ -163,8 +165,8 @@ $("#btnZerar").addEventListener("click", () => {
   f.addEventListener("submit", e => {
     e.preventDefault();
     if (btn.disabled) return;
-    gravar(remove(ref(db, "chegadas")));
-    gravar(remove(ref(db, "medalhas")));
+    gravar("remove", "chegadas");
+    gravar("remove", "medalhas");
     ov.remove();
     toast(total ? "Todos os registros foram apagados" : "Não havia registros");
   });

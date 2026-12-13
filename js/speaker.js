@@ -1,7 +1,7 @@
 // Tela do Speaker (tablet): SOMENTE LEITURA. Nenhuma gravação é feita aqui.
 import {
   iniciar, ouvirTudo, esc, $, hora,
-  calcularNominata, chegadasPorCargo, statusMedalha, gruposMedalhas, nomeAgraciado
+  calcularNominata, chegadasPorCargo, statusMedalha, gruposMedalhas, nomeAgraciado, estadoGuardado
 } from "./comum.js";
 
 let estado = { chegadas: {}, medalhas: {}, cargosEdit: {} };
@@ -22,10 +22,11 @@ function renderNominata() {
   $("#abaNominata").innerHTML = lista.map((c, i) => {
     const novo = agora - vistos.get(c.id) < 10000;
     return `
-      <div class="linha-nom${c.atencao ? " atencao" : ""}${novo ? " novo" : ""}">
+      <div class="linha-nom${c.atencao ? " atencao" : ""}${novo ? " novo" : ""}" data-k="${esc(c.id)}">
         <div class="num">${i + 1}</div>
         <div class="corpo">
           ${c.atencao ? `<div class="alerta">⚠ ${esc(c.atencao)}: confirmar com o cerimonial</div>` : ""}
+          ${c.tratamento ? `<div class="tratamento">${esc(c.tratamento)}</div>` : ""}
           <div class="nome">${esc(c.nome)}${c.representando ? "," : ""}</div>
           <div class="cargo">${esc(c.leitura)}</div>
           ${c.medalhas.map(m => `<span class="selo-medalha">🏅 Recebe: ${esc(m)}</span>`).join(" ")}
@@ -52,7 +53,7 @@ function renderMedalhas() {
         ? `Representado por ${esc(st.representante)}`
         : TEXTO_STATUS[st.status];
       html += `
-        <div class="linha-med st-${st.status}">
+        <div class="linha-med st-${st.status}" data-k="m${m.n}">
           <div class="num">${m.n}</div>
           <div class="corpo">
             <div class="nome">${esc(nomeAgraciado(m).principal)}</div>
@@ -66,9 +67,23 @@ function renderMedalhas() {
   $("#abaMedalhas").innerHTML = html;
 }
 
+// Mantém no mesmo lugar da tela a linha que o speaker está lendo, mesmo que alguém
+// novo entre acima dela (sem isso, a lista "pularia" para baixo).
+function semPular(desenhar) {
+  const topo = $(".topo").offsetHeight;
+  let ancora = null, antes = 0;
+  for (const el of document.querySelectorAll("main section:not([hidden]) [data-k]")) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom > topo + 4) { ancora = el.dataset.k; antes = r.top; break; }
+  }
+  desenhar();
+  if (ancora === null || window.scrollY === 0) return;
+  const novo = document.querySelector(`main section:not([hidden]) [data-k="${CSS.escape(ancora)}"]`);
+  if (novo) window.scrollBy(0, novo.getBoundingClientRect().top - antes);
+}
+
 function render() {
-  renderNominata();
-  renderMedalhas();
+  semPular(() => { renderNominata(); renderMedalhas(); });
 }
 
 // ---------- abas ----------
@@ -133,10 +148,16 @@ window.addEventListener("resize", medirTopo);
 medirTopo();
 
 // ---------- início ----------
-await iniciar();
+// Mostra na hora os últimos dados guardados no tablet (útil se a página abrir sem internet)
+estado = estadoGuardado();
+render();
 manterAcesa();
-ouvirTudo(s => { estado = s; render(); });
-// Depois da carga inicial, novas chegadas passam a ser destacadas
-setTimeout(() => { primeiraCarga = false; }, 2500);
+await iniciar();
+ouvirTudo(s => {
+  estado = s;
+  render();
+  // Depois da primeira carga vinda do servidor, novas chegadas passam a ser destacadas
+  if (primeiraCarga) setTimeout(() => { primeiraCarga = false; }, 1500);
+});
 // Redesenha a cada 5 s para apagar o destaque verde das chegadas que já não são novas
-setInterval(renderNominata, 5000);
+setInterval(() => semPular(renderNominata), 5000);
