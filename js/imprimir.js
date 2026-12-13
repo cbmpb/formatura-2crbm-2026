@@ -72,7 +72,7 @@ function htmlCompleta() {
           <td class="c-box">☐</td>
           <td class="c-cargo">${k ? "" : `${c.tratamento ? `<span class="n-trat">${esc(c.tratamento)}</span><br>` : ""}<b>${esc(c.cargo)}</b>${c.tipo === "Várias" ? ' <span class="varias">(pode haver mais de um)</span>' : ""}`}</td>
           <td class="c-nome">${nome && !k ? esc(nome) : '<span class="linha"></span>'}</td>
-          <td class="c-rep"><span class="linha"></span></td>
+          <td class="c-rep"></td>
         </tr>`;
     }
   }
@@ -106,7 +106,7 @@ function htmlMedalhas() {
           <td class="c-num">${m.n}</td>
           <td><b>${esc(ag.principal)}</b>${ag.secundario ? `<div class="guerra">${esc(ag.secundario)}</div>` : ""}${m.guerra ? `<div class="guerra">${esc(m.guerra)}</div>` : ""}</td>
           <td class="c-sit">${situacao || "☐ Presente&nbsp;&nbsp;☐ Ausente"}</td>
-          <td class="c-rep">${st.status === "representado" ? "" : '<span class="linha"></span>'}</td>
+          <td class="c-rep"></td>
         </tr>`;
     }
   }

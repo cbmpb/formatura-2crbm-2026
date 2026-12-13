@@ -1,6 +1,6 @@
 // ARQUIVO GERADO AUTOMATICAMENTE por ferramentas/gerar-data.js
 // Não edite à mão: altere cargos.csv / medalhas.csv e rode o gerador de novo.
-// Gerado em 13/12/2026, 15:00:36
+// Gerado em 13/12/2026, 15:11:13
 
 export const CARGOS = [
  {
@@ -412,20 +412,20 @@ export const CARGOS = [
   "tratamento": "Senhora Major"
  },
  {
+  "ordem": 485,
+  "opcao": "Comandante da 8ª CIBM - Juazeirinho (Cap Neto)",
+  "cargo": "Comandante da 8ª Companhia Independente de Bombeiro Militar",
+  "nome": "Cap QOEM Manoel Henriques Sobrinho Neto",
+  "tipo": "Única",
+  "tratamento": "Senhor Capitão"
+ },
+ {
   "ordem": 490,
   "opcao": "Comandante da 10ª CIBM - Cuité (Maj Lucas)",
   "cargo": "Comandante da 10ª Companhia Independente de Bombeiro Militar",
   "nome": "Maj QOEM Luã Lucas Felizardo Rodrigues",
   "tipo": "Única",
   "tratamento": "Senhor Major"
- },
- {
-  "ordem": 500,
-  "opcao": "Comandante da 8ª CIBM - Juazeirinho (Cap Neto)",
-  "cargo": "Comandante da 8ª Companhia Independente de Bombeiro Militar",
-  "nome": "Cap QOEM Manoel Henriques Sobrinho Neto",
-  "tipo": "Única",
-  "tratamento": "Senhor Capitão"
  },
  {
   "ordem": 510,
@@ -532,7 +532,7 @@ export const MEDALHAS = [
   "posto": "Cap QOEM",
   "nome": "Manoel Henriques Sobrinho Neto",
   "guerra": "CAP NETO",
-  "cargo": 500
+  "cargo": 485
  },
  {
   "n": 3,
@@ -777,7 +777,7 @@ export const MEDALHAS = [
  {
   "n": 33,
   "medalha": "Mérito do Instrutor Sgt Alexandre Loureiro Júnior",
-  "posto": "1º Ten QOEM",
+  "posto": "1º Ten QOE",
   "nome": "Paulo Wescley da Silva",
   "guerra": "TEN WESCLEY",
   "cargo": 520
