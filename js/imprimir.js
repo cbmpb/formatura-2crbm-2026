@@ -50,12 +50,18 @@ function htmlPresentes() {
       </li>`).join("")}</ol>` : `<p class="vazio">Nenhuma autoridade registrada ainda.</p>`);
 }
 
+// "?nomes=1": nominata e cartões só com os cargos que já têm nome, numerados em sequência
+const soNomes = params.get("nomes") === "1";
+// (inclui os homenageados civis, no fim da lista)
+const cargosDaLista = () => CARGOS.filter(c => soNomes
+  ? c.tipo !== "Várias" && nomePrevisto(c, estado.cargosEdit)
+  : c.tipo !== "Agraciado");
+
 // ---------- Nominata completa, para marcar à mão ----------
 function htmlCompleta() {
   let linhas = "";
   let i = 0;
-  for (const c of CARGOS) {
-    if (c.tipo === "Agraciado") continue;
+  for (const c of cargosDaLista()) {
     i++;
     const nome = nomePrevisto(c, estado.cargosEdit);
     const qtd = c.tipo === "Várias" ? 3 : 1;
@@ -70,7 +76,7 @@ function htmlCompleta() {
         </tr>`;
     }
   }
-  return cabecalho("Nominata completa – para marcar", "Marque ☐ quem chegou. Ordem de precedência. Se for representante, escreva o nome dele na última coluna.") + `
+  return cabecalho(soNomes ? "Nominata – para marcar" : "Nominata completa – para marcar", "Marque ☐ quem chegou. Ordem de precedência. Se for representante, escreva o nome dele na última coluna.") + `
     <table class="tabela">
       <thead><tr><th>#</th><th>✓</th><th>Cargo</th><th>Nome</th><th>Representante (se houver)</th></tr></thead>
       <tbody>${linhas}</tbody>
@@ -130,8 +136,7 @@ function cartao({ ordem = "", nome = "", cargo = "" }) {
 function htmlCartoes() {
   const lista = [];
   let i = 0;
-  for (const c of CARGOS) {
-    if (c.tipo === "Agraciado") continue;
+  for (const c of cargosDaLista()) {
     i++;
     const qtd = c.tipo === "Várias" ? 2 : 1;
     for (let k = 0; k < qtd; k++) {

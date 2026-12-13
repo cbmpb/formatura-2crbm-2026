@@ -1,6 +1,6 @@
 // ARQUIVO GERADO AUTOMATICAMENTE por ferramentas/gerar-data.js
 // Não edite à mão: altere cargos.csv / medalhas.csv e rode o gerador de novo.
-// Gerado em 13/12/2026, 10:22:43
+// Gerado em 13/12/2026, 15:00:36
 
 export const CARGOS = [
  {
@@ -21,11 +21,11 @@ export const CARGOS = [
  },
  {
   "ordem": 20,
-  "opcao": "Presidente da Assembleia Legislativa",
+  "opcao": "Presidente da Assembleia Legislativa (Adriano Galdino)",
   "cargo": "Presidente da Assembleia Legislativa da Paraíba",
-  "nome": "",
+  "nome": "Adriano Galdino",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo(a) Senhor(a)"
+  "tratamento": "Excelentíssimo Senhor"
  },
  {
   "ordem": 30,
@@ -53,11 +53,11 @@ export const CARGOS = [
  },
  {
   "ordem": 60,
-  "opcao": "Prefeito(a) de Campina Grande",
-  "cargo": "Prefeito(a) de Campina Grande",
-  "nome": "",
+  "opcao": "Prefeito de Campina Grande (Bruno Cunha Lima)",
+  "cargo": "Prefeito de Campina Grande",
+  "nome": "Bruno Cunha Lima",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo(a) Senhor(a)"
+  "tratamento": "Excelentíssimo Senhor"
  },
  {
   "ordem": 70,
