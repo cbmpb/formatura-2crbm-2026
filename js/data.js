@@ -1,6 +1,6 @@
 // ARQUIVO GERADO AUTOMATICAMENTE por ferramentas/gerar-data.js
 // Não edite à mão: altere cargos.csv / medalhas.csv e rode o gerador de novo.
-// Gerado em 13/12/2026, 15:11:13
+// Gerado em 14/12/2026, 11:31:34
 
 export const CARGOS = [
  {
@@ -143,7 +143,7 @@ export const CARGOS = [
   "ordem": 155,
   "opcao": "Major do CBM de São Paulo (Maj Leandro da Hora)",
   "cargo": "Major do Corpo de Bombeiros Militar do Estado de São Paulo",
-  "nome": "Maj Leandro Viana da Hora",
+  "nome": "Maj CBMSP Leandro Viana da Hora",
   "tipo": "Única",
   "tratamento": "Senhor Major"
  },
@@ -537,7 +537,7 @@ export const MEDALHAS = [
  {
   "n": 3,
   "medalha": "Serviços Distintos (militares)",
-  "posto": "Cel EB, Comandante do 31º BIMtz",
+  "posto": "Cel EB",
   "nome": "Vicente Paulo Campos Júnior",
   "guerra": "CEL CAMPOS",
   "cargo": 140
@@ -561,7 +561,7 @@ export const MEDALHAS = [
  {
   "n": 6,
   "medalha": "Serviços Distintos (militares)",
-  "posto": "Maj CBM São Paulo",
+  "posto": "Maj CBMSP",
   "nome": "Leandro Viana da Hora",
   "guerra": "MAJ LEANDRO DA HORA",
   "cargo": 155
@@ -765,22 +765,6 @@ export const MEDALHAS = [
   "nome": "Carlos Alberto Belo da Silva",
   "guerra": "SGT C ALBERTO",
   "cargo": null
- },
- {
-  "n": 32,
-  "medalha": "Mérito do Instrutor Sgt Alexandre Loureiro Júnior",
-  "posto": "Cap QOEM",
-  "nome": "Valdir Fernandes da Silva",
-  "guerra": "CAP VALDIR",
-  "cargo": 510
- },
- {
-  "n": 33,
-  "medalha": "Mérito do Instrutor Sgt Alexandre Loureiro Júnior",
-  "posto": "1º Ten QOE",
-  "nome": "Paulo Wescley da Silva",
-  "guerra": "TEN WESCLEY",
-  "cargo": 520
  },
  {
   "n": 34,
