@@ -278,7 +278,9 @@ export function cargoLeitura(c) {
   if (c.representando) {
     const trat = cargo?.tratamento || "";
     const art = /\(a\)/.test(trat) || !trat ? "o(a)" : /^(Excelentíssima|Senhora|Magnífica)/.test(trat) ? "a" : "o";
-    txt = `representando ${art} ${trat ? trat + " " : ""}${txt}`;
+    // Civis agraciados: lê também o nome de quem está sendo representado
+    const quem = cargo?.tipo === "Agraciado" && cargo.nome ? cargo.nome + ", " : "";
+    txt = `representando ${art} ${trat ? trat + " " : ""}${quem}${txt}`;
   }
   return txt;
 }
