@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressão – Formatura do 2º CRBM 2026</title>
+  <link rel="stylesheet" href="css/imprimir.css">
+</head>
+<body>
+  <div class="barra nao-imprimir">
+    <a href="admin.html">← Admin</a>
+    <button data-tipo="presentes" type="button">Nominata (presentes agora)</button>
+    <button data-tipo="completa" type="button">Nominata completa (para marcar)</button>
+    <button data-tipo="medalhas" type="button">Medalhas</button>
+    <button data-tipo="cartoes" type="button">Cartões do cerimonial</button>
+    <button class="imprimir" id="btnImprimir" type="button">🖨 Imprimir</button>
+    <span id="status" class="status"></span>
+  </div>
+  <div id="conteudo"></div>
+  <script type="module" src="js/imprimir.js"></script>
+</body>
+</html>

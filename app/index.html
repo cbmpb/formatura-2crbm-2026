@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#990000">
+  <title>Recepção – Formatura do 2º CRBM 2026</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha">
+      <div style="flex:1">
+        <h1>Recepção de autoridades</h1>
+        <div class="sub">Formatura do 2º CRBM 2026</div>
+      </div>
+      <a href="medalhas.html">Medalhas</a>
+      <button class="link" id="btnCerimonialista" type="button">👤 …</button>
+    </div>
+    <div class="abas">
+      <button class="aba ativa" data-aba="cargos" type="button">Cargos</button>
+      <button class="aba" data-aba="meus" type="button">Registrados por mim</button>
+    </div>
+    <input class="busca" id="busca" type="search" placeholder="🔍 Buscar cargo ou nome…" autocomplete="off">
+  </header>
+
+  <main>
+    <section id="abaCargos">
+      <button class="btn-outro" id="btnOutro" type="button">＋ Outro (não está na lista)</button>
+      <div id="listaCargos"></div>
+      <a class="link-admin" href="admin.html">⚙ Área do administrador</a>
+    </section>
+    <section id="abaMeus" hidden>
+      <div id="listaMeus"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/recepcao.js"></script>
+</body>
+</html>
