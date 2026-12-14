@@ -114,7 +114,7 @@ $("#expChegadas").addEventListener("click", () => {
   for (const r of lista) {
     const n = nominata.find(x => x.id === r.id);
     linhas.push([
-      posicao.get(r.id) ?? "(agraciado – fora da nominata)",
+      posicao.get(r.id) ?? "",
       dataHora(r.hora), r.nome, cargoLeitura(r),
       r.outro ? "" : CARGO_POR_ORDEM.get(r.cargo)?.opcao, r.complemento,
       r.representando ? "Sim" : "", r.outro ? "Sim" : "", n?.atencao || "", r.cerimonialista

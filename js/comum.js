@@ -289,13 +289,9 @@ export function tratamentoDe(c) {
   return CARGO_POR_ORDEM.get(c.cargo)?.tratamento || "";
 }
 
-// Nominata (para o Speaker): só quem chegou e não é Agraciado.
+// Nominata (para o Speaker): todos que chegaram, inclusive os civis agraciados (no fim).
 export function calcularNominata(chegadas) {
-  const lista = listaChegadas(chegadas).filter(c => {
-    if (c.outro) return true;
-    const cargo = CARGO_POR_ORDEM.get(c.cargo);
-    return cargo && cargo.tipo !== "Agraciado";
-  });
+  const lista = listaChegadas(chegadas).filter(c => c.outro || CARGO_POR_ORDEM.has(c.cargo));
   // duplicidade em cargos de tipo Única
   const contagem = new Map();
   for (const c of lista) if (!c.outro) contagem.set(c.cargo, (contagem.get(c.cargo) || 0) + 1);
@@ -306,7 +302,7 @@ export function calcularNominata(chegadas) {
   }
   return lista.map(c => {
     const cargo = CARGO_POR_ORDEM.get(c.cargo);
-    const duplicado = !c.outro && cargo?.tipo === "Única" && contagem.get(c.cargo) > 1;
+    const duplicado = !c.outro && cargo && cargo.tipo !== "Várias" && contagem.get(c.cargo) > 1;
     return {
       ...c,
       posicao: c.ordemManual ?? cargo?.ordem ?? 9999,

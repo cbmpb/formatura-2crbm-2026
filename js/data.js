@@ -1,6 +1,6 @@
 // ARQUIVO GERADO AUTOMATICAMENTE por ferramentas/gerar-data.js
 // Não edite à mão: altere cargos.csv / medalhas.csv e rode o gerador de novo.
-// Gerado em 14/12/2026, 11:31:34
+// Gerado em 14/12/2026, 14:16:18
 
 export const CARGOS = [
  {
@@ -388,6 +388,22 @@ export const CARGOS = [
   "tratamento": "Senhor(a)"
  },
  {
+  "ordem": 455,
+  "opcao": "Subcomandante do 2º CRBM (TC Silveira)",
+  "cargo": "Subcomandante do 2º Comando Regional Bombeiro Militar",
+  "nome": "TC QOEM Antônio da Silveira",
+  "tipo": "Única",
+  "tratamento": "Senhor Tenente-Coronel"
+ },
+ {
+  "ordem": 457,
+  "opcao": "Chefe do CSPCI do 2º CRBM (TC Antonio)",
+  "cargo": "Chefe do CSPCI do 2º Comando Regional Bombeiro Militar",
+  "nome": "TC QOEM Thiago Antonio Araujo Vaz da Costa",
+  "tipo": "Única",
+  "tratamento": "Senhor Tenente-Coronel"
+ },
+ {
   "ordem": 460,
   "opcao": "Comandante do 2º BBM (Maj Tavares)",
   "cargo": "Comandante do 2º Batalhão de Bombeiro Militar",
@@ -548,7 +564,7 @@ export const MEDALHAS = [
   "posto": "TC QOEM",
   "nome": "Thiago Antonio Araujo Vaz da Costa",
   "guerra": "TC ANTONIO – Chefe do CSPCI/2º CRBM",
-  "cargo": null
+  "cargo": 457
  },
  {
   "n": 5,
@@ -812,7 +828,7 @@ export const MEDALHAS = [
   "posto": "TC QOEM",
   "nome": "Antônio da Silveira",
   "guerra": "TC SILVEIRA – Subcmt do 2º CRBM",
-  "cargo": null
+  "cargo": 455
  },
  {
   "n": 40,

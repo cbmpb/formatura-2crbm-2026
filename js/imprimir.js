@@ -53,9 +53,8 @@ function htmlPresentes() {
 // "?nomes=1": nominata e cartões só com os cargos que já têm nome, numerados em sequência
 const soNomes = params.get("nomes") === "1";
 // (inclui os homenageados civis, no fim da lista)
-const cargosDaLista = () => CARGOS.filter(c => soNomes
-  ? c.tipo !== "Várias" && nomePrevisto(c, estado.cargosEdit)
-  : c.tipo !== "Agraciado");
+const cargosDaLista = () => CARGOS.filter(c => !soNomes
+  || (c.tipo !== "Várias" && nomePrevisto(c, estado.cargosEdit)));
 
 // ---------- Nominata completa, para marcar à mão ----------
 function htmlCompleta() {

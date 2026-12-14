@@ -35,11 +35,11 @@ function renderCargos() {
     if (!correspondeBusca(textos, termo)) continue;
 
     if (c.tipo === "Agraciado" && !secaoAgraciado) {
-      html += `<div class="secao">Civis agraciados (não entram na nominata)</div>`;
+      html += `<div class="secao">Civis agraciados</div>`;
       secaoAgraciado = true;
     }
 
-    const duplicado = c.tipo === "Única" && regs.length > 1;
+    const duplicado = c.tipo !== "Várias" && regs.length > 1;
     const classe = duplicado ? "atencao" : regs.length ? "chegou" : "";
     const selo = c.tipo === "Várias" ? '<span class="selo varias">vários</span>'
                : c.tipo === "Agraciado" ? '<span class="selo agraciado">agraciado</span>' : "";
@@ -115,11 +115,10 @@ function render() {
 function opcoesEncaixe(selecionado) {
   let html = `<option value="1">No início da nominata</option>`;
   for (const c of CARGOS) {
-    if (c.tipo === "Agraciado") continue;
     const v = c.ordem + 0.5;   // fica entre este cargo e o próximo
     html += `<option value="${v}" ${v === selecionado ? "selected" : ""}>Depois de: ${esc(c.opcao)}</option>`;
   }
-  html += `<option value="899" ${selecionado === 899 || selecionado == null ? "selected" : ""}>No final da nominata</option>`;
+  html += `<option value="999" ${selecionado === 999 || selecionado === 899 || selecionado == null ? "selected" : ""}>No final da nominata</option>`;
   return html;
 }
 
@@ -139,7 +138,7 @@ function abrirJanela({ cargo: ordemCargo, outro = false, registro = null }) {
   if (!editando && regsExistentes.length) {
     const lista = regsExistentes.map(r =>
       `<li>${esc(r.nome)}${r.complemento ? " – " + esc(r.complemento) : ""} (${hora(r.hora)}, por ${esc(r.cerimonialista || "?")})</li>`).join("");
-    aviso = cargo.tipo === "Única"
+    aviso = cargo.tipo !== "Várias"
       ? `<div class="aviso"><b>⚠ Este cargo já foi registrado:</b><ul style="margin:6px 0 0;padding-left:20px">${lista}</ul>
          É um cargo de uma só pessoa. Se registrar de novo, o speaker verá um alerta de possível duplicidade.</div>`
       : `<div class="aviso" style="background:#eef;border-color:#99c"><b>Já registrados neste cargo:</b>
@@ -178,7 +177,7 @@ function abrirJanela({ cargo: ordemCargo, outro = false, registro = null }) {
       </div>
       <div class="acoes">
         <button class="btn verde grande" type="submit">${editando ? "Salvar alterações"
-          : regsExistentes.length && cargo?.tipo === "Única" ? "Registrar mesmo assim" : "✓ Confirmar chegada"}</button>
+          : regsExistentes.length && cargo?.tipo !== "Várias" ? "Registrar mesmo assim" : "✓ Confirmar chegada"}</button>
         <button class="btn grande" type="button" data-cancelar>Cancelar</button>
       </div>
     </form>`;
@@ -204,9 +203,7 @@ function abrirJanela({ cargo: ordemCargo, outro = false, registro = null }) {
       cargo: cargo.ordem, representando,
       complemento: f.elements.complemento?.value.trim()
     });
-    const extra = cargo?.tipo === "Agraciado"
-      ? `<div style="color:#666;font-size:14px;margin-top:6px">(Agraciado: não entra na leitura da nominata, só aparece como presente na lista de medalhas.)</div>` : "";
-    $("#previa", ov).innerHTML = `<b style="font-size:19px">${esc(nome)}</b>${representando ? "," : ""}<br>${esc(txt)}${extra}`;
+    $("#previa", ov).innerHTML = `<b style="font-size:19px">${esc(nome)}</b>${representando ? "," : ""}<br>${esc(txt)}`;
   }
   btnRep?.addEventListener("click", () => {
     representando = !representando;
