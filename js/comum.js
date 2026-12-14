@@ -307,7 +307,7 @@ export function calcularNominata(chegadas) {
     const duplicado = !c.outro && cargo && cargo.tipo !== "Várias" && contagem.get(c.cargo) > 1;
     return {
       ...c,
-      posicao: c.ordemManual ?? cargo?.ordem ?? 9999,
+      posicao: c.ordemManual ?? cargo?.posicao ?? cargo?.ordem ?? 9999,
       leitura: cargoLeitura(c),
       tratamento: tratamentoDe(c),
       atencao: c.outro ? "Registro fora da lista" : duplicado ? "Possível duplicidade" : null,

@@ -115,7 +115,7 @@ function render() {
 function opcoesEncaixe(selecionado) {
   let html = `<option value="1">No início da nominata</option>`;
   for (const c of CARGOS) {
-    const v = c.ordem + 0.5;   // fica entre este cargo e o próximo
+    const v = (c.posicao ?? c.ordem) + 0.5;   // fica entre este cargo e o próximo
     html += `<option value="${v}" ${v === selecionado ? "selected" : ""}>Depois de: ${esc(c.opcao)}</option>`;
   }
   html += `<option value="999" ${selecionado === 999 || selecionado === 899 || selecionado == null ? "selected" : ""}>No final da nominata</option>`;

@@ -1,6 +1,6 @@
 // ARQUIVO GERADO AUTOMATICAMENTE por ferramentas/gerar-data.js
 // Não edite à mão: altere cargos.csv / medalhas.csv e rode o gerador de novo.
-// Gerado em 14/12/2026, 14:16:18
+// Gerado em 14/12/2026, 15:16:52
 
 export const CARGOS = [
  {
@@ -9,7 +9,8 @@ export const CARGOS = [
   "cargo": "Governador do Estado da Paraíba",
   "nome": "Lucas Ribeiro Novais de Araújo",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo Senhor"
+  "tratamento": "Excelentíssimo Senhor",
+  "posicao": 10
  },
  {
   "ordem": 15,
@@ -17,7 +18,8 @@ export const CARGOS = [
   "cargo": "Vice-Governadora do Estado da Paraíba",
   "nome": "Ana Lígia Costa Feliciano",
   "tipo": "Única",
-  "tratamento": "Excelentíssima Senhora"
+  "tratamento": "Excelentíssima Senhora",
+  "posicao": 15
  },
  {
   "ordem": 20,
@@ -25,7 +27,8 @@ export const CARGOS = [
   "cargo": "Presidente da Assembleia Legislativa da Paraíba",
   "nome": "Adriano Galdino",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo Senhor"
+  "tratamento": "Excelentíssimo Senhor",
+  "posicao": 20
  },
  {
   "ordem": 30,
@@ -33,7 +36,8 @@ export const CARGOS = [
   "cargo": "Presidente do Tribunal de Justiça da Paraíba",
   "nome": "Desembargador Frederico Martinho da Nóbrega Coutinho",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo Senhor"
+  "tratamento": "Excelentíssimo Senhor",
+  "posicao": 30
  },
  {
   "ordem": 40,
@@ -41,7 +45,8 @@ export const CARGOS = [
   "cargo": "Senador(a) da República",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Excelentíssimo(a) Senhor(a)"
+  "tratamento": "Excelentíssimo(a) Senhor(a)",
+  "posicao": 40
  },
  {
   "ordem": 50,
@@ -49,7 +54,8 @@ export const CARGOS = [
   "cargo": "Deputado(a) Federal",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Excelentíssimo(a) Senhor(a)"
+  "tratamento": "Excelentíssimo(a) Senhor(a)",
+  "posicao": 50
  },
  {
   "ordem": 60,
@@ -57,7 +63,8 @@ export const CARGOS = [
   "cargo": "Prefeito de Campina Grande",
   "nome": "Bruno Cunha Lima",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo Senhor"
+  "tratamento": "Excelentíssimo Senhor",
+  "posicao": 60
  },
  {
   "ordem": 70,
@@ -65,7 +72,8 @@ export const CARGOS = [
   "cargo": "Secretário de Estado da Segurança e da Defesa Social",
   "nome": "Jean Francisco Bezerra Nunes",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo Senhor"
+  "tratamento": "Excelentíssimo Senhor",
+  "posicao": 70
  },
  {
   "ordem": 75,
@@ -73,7 +81,8 @@ export const CARGOS = [
   "cargo": "Secretário de Estado da Educação da Paraíba",
   "nome": "Nabor Wanderley da Nóbrega Filho",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo Senhor"
+  "tratamento": "Excelentíssimo Senhor",
+  "posicao": 75
  },
  {
   "ordem": 80,
@@ -81,7 +90,8 @@ export const CARGOS = [
   "cargo": "Secretário(a) de Estado",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Excelentíssimo(a) Senhor(a)"
+  "tratamento": "Excelentíssimo(a) Senhor(a)",
+  "posicao": 80
  },
  {
   "ordem": 90,
@@ -89,7 +99,8 @@ export const CARGOS = [
   "cargo": "Deputado(a) Estadual",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Excelentíssimo(a) Senhor(a)"
+  "tratamento": "Excelentíssimo(a) Senhor(a)",
+  "posicao": 90
  },
  {
   "ordem": 100,
@@ -97,7 +108,8 @@ export const CARGOS = [
   "cargo": "Comandante-Geral da Polícia Militar da Paraíba",
   "nome": "Cel PM José Ronildo Souza da Silva",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo Senhor"
+  "tratamento": "Excelentíssimo Senhor",
+  "posicao": 100
  },
  {
   "ordem": 110,
@@ -105,7 +117,8 @@ export const CARGOS = [
   "cargo": "Comandante-Geral do Corpo de Bombeiros Militar da Paraíba",
   "nome": "Cel QOEM Lucas Severiano de Lima Medeiros",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo Senhor"
+  "tratamento": "Excelentíssimo Senhor",
+  "posicao": 110
  },
  {
   "ordem": 120,
@@ -113,7 +126,8 @@ export const CARGOS = [
   "cargo": "Delegado-Geral da Polícia Civil da Paraíba",
   "nome": "Delegado André Rabelo",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo Senhor"
+  "tratamento": "Excelentíssimo Senhor",
+  "posicao": 120
  },
  {
   "ordem": 130,
@@ -121,7 +135,8 @@ export const CARGOS = [
   "cargo": "Secretária Executiva da Segurança e da Defesa Social",
   "nome": "Cel QOEM Jousilene Sales Tavares",
   "tipo": "Única",
-  "tratamento": "Senhora Coronel"
+  "tratamento": "Senhora Coronel",
+  "posicao": 130
  },
  {
   "ordem": 140,
@@ -129,7 +144,8 @@ export const CARGOS = [
   "cargo": "Comandante do 31º Batalhão de Infantaria Motorizado",
   "nome": "Cel EB Vicente Paulo Campos Júnior",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo Senhor"
+  "tratamento": "Excelentíssimo Senhor",
+  "posicao": 140
  },
  {
   "ordem": 150,
@@ -137,15 +153,8 @@ export const CARGOS = [
   "cargo": "Capitão dos Portos da Paraíba",
   "nome": "Capitão de Fragata Costa Bueno",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo Senhor"
- },
- {
-  "ordem": 155,
-  "opcao": "Major do CBM de São Paulo (Maj Leandro da Hora)",
-  "cargo": "Major do Corpo de Bombeiros Militar do Estado de São Paulo",
-  "nome": "Maj CBMSP Leandro Viana da Hora",
-  "tipo": "Única",
-  "tratamento": "Senhor Major"
+  "tratamento": "Excelentíssimo Senhor",
+  "posicao": 150
  },
  {
   "ordem": 160,
@@ -153,7 +162,8 @@ export const CARGOS = [
   "cargo": "Juiz(a) de Direito",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Excelentíssimo(a) Senhor(a)"
+  "tratamento": "Excelentíssimo(a) Senhor(a)",
+  "posicao": 160
  },
  {
   "ordem": 170,
@@ -161,7 +171,8 @@ export const CARGOS = [
   "cargo": "Promotor(a) de Justiça",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Excelentíssimo(a) Senhor(a)"
+  "tratamento": "Excelentíssimo(a) Senhor(a)",
+  "posicao": 170
  },
  {
   "ordem": 180,
@@ -169,7 +180,8 @@ export const CARGOS = [
   "cargo": "Defensor(a) Público(a)",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Excelentíssimo(a) Senhor(a)"
+  "tratamento": "Excelentíssimo(a) Senhor(a)",
+  "posicao": 180
  },
  {
   "ordem": 190,
@@ -177,7 +189,8 @@ export const CARGOS = [
   "cargo": "Presidente da Câmara Municipal de Campina Grande",
   "nome": "",
   "tipo": "Única",
-  "tratamento": "Excelentíssimo(a) Senhor(a)"
+  "tratamento": "Excelentíssimo(a) Senhor(a)",
+  "posicao": 190
  },
  {
   "ordem": 200,
@@ -185,7 +198,8 @@ export const CARGOS = [
   "cargo": "Vereador(a) de Campina Grande",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Excelentíssimo(a) Senhor(a)"
+  "tratamento": "Excelentíssimo(a) Senhor(a)",
+  "posicao": 200
  },
  {
   "ordem": 210,
@@ -193,7 +207,8 @@ export const CARGOS = [
   "cargo": "Reitor(a) da Universidade Federal de Campina Grande",
   "nome": "",
   "tipo": "Única",
-  "tratamento": "Magnífico(a)"
+  "tratamento": "Magnífico(a)",
+  "posicao": 210
  },
  {
   "ordem": 220,
@@ -201,7 +216,8 @@ export const CARGOS = [
   "cargo": "Reitor(a) da Universidade Estadual da Paraíba",
   "nome": "",
   "tipo": "Única",
-  "tratamento": "Magnífico(a)"
+  "tratamento": "Magnífico(a)",
+  "posicao": 220
  },
  {
   "ordem": 230,
@@ -209,7 +225,8 @@ export const CARGOS = [
   "cargo": "Representante da Polícia Federal",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Senhor(a)"
+  "tratamento": "Senhor(a)",
+  "posicao": 230
  },
  {
   "ordem": 240,
@@ -217,7 +234,8 @@ export const CARGOS = [
   "cargo": "Representante da Polícia Rodoviária Federal",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Senhor(a)"
+  "tratamento": "Senhor(a)",
+  "posicao": 240
  },
  {
   "ordem": 250,
@@ -225,7 +243,8 @@ export const CARGOS = [
   "cargo": "Subcomandante-Geral do Corpo de Bombeiros Militar da Paraíba",
   "nome": "Cel QOEM Katty Sabrina do Nascimento Silva",
   "tipo": "Única",
-  "tratamento": "Senhora Coronel"
+  "tratamento": "Senhora Coronel",
+  "posicao": 250
  },
  {
   "ordem": 260,
@@ -233,7 +252,8 @@ export const CARGOS = [
   "cargo": "Chefe do Estado-Maior Geral do CBMPB",
   "nome": "",
   "tipo": "Única",
-  "tratamento": "Senhor(a) Coronel"
+  "tratamento": "Senhor(a) Coronel",
+  "posicao": 260
  },
  {
   "ordem": 270,
@@ -241,7 +261,8 @@ export const CARGOS = [
   "cargo": "Corregedor do CBMPB",
   "nome": "Cel QOEM Julio Neto Gomes de Figueiredo",
   "tipo": "Única",
-  "tratamento": "Senhor Coronel"
+  "tratamento": "Senhor Coronel",
+  "posicao": 270
  },
  {
   "ordem": 280,
@@ -249,7 +270,8 @@ export const CARGOS = [
   "cargo": "Diretor de Apoio Logístico do CBMPB",
   "nome": "Cel QOEM Keoma do Nascimento Silva",
   "tipo": "Única",
-  "tratamento": "Senhor Coronel"
+  "tratamento": "Senhor Coronel",
+  "posicao": 280
  },
  {
   "ordem": 290,
@@ -257,7 +279,8 @@ export const CARGOS = [
   "cargo": "Diretor de Segurança e Prevenção Contra Incêndio do CBMPB",
   "nome": "Cel QOEM Tiago Aragão de Almeida",
   "tipo": "Única",
-  "tratamento": "Senhor Coronel"
+  "tratamento": "Senhor Coronel",
+  "posicao": 290
  },
  {
   "ordem": 300,
@@ -265,7 +288,8 @@ export const CARGOS = [
   "cargo": "Diretor de Educação e Pesquisa do CBMPB",
   "nome": "Cel QOEM Jeyveson da Silva Santos",
   "tipo": "Única",
-  "tratamento": "Senhor Coronel"
+  "tratamento": "Senhor Coronel",
+  "posicao": 300
  },
  {
   "ordem": 310,
@@ -273,7 +297,8 @@ export const CARGOS = [
   "cargo": "Diretor(a) de Finanças do CBMPB",
   "nome": "",
   "tipo": "Única",
-  "tratamento": "Senhor(a) Coronel"
+  "tratamento": "Senhor(a) Coronel",
+  "posicao": 310
  },
  {
   "ordem": 320,
@@ -281,7 +306,8 @@ export const CARGOS = [
   "cargo": "Diretor de Gestão de Pessoas do CBMPB",
   "nome": "Cel QOEM Tiago Feitosa Montezuma de Andrade",
   "tipo": "Única",
-  "tratamento": "Senhor Coronel"
+  "tratamento": "Senhor Coronel",
+  "posicao": 320
  },
  {
   "ordem": 330,
@@ -289,7 +315,8 @@ export const CARGOS = [
   "cargo": "Diretor de Saúde do CBMPB",
   "nome": "Cel QOEM Erik Francisco Silva de Oliveira",
   "tipo": "Única",
-  "tratamento": "Senhor Coronel"
+  "tratamento": "Senhor Coronel",
+  "posicao": 330
  },
  {
   "ordem": 340,
@@ -297,7 +324,8 @@ export const CARGOS = [
   "cargo": "Diretor de Tecnologia da Informação do CBMPB",
   "nome": "Cel QOEM Arthur Tibério de Lacerda Vieira",
   "tipo": "Única",
-  "tratamento": "Senhor Coronel"
+  "tratamento": "Senhor Coronel",
+  "posicao": 340
  },
  {
   "ordem": 350,
@@ -305,7 +333,8 @@ export const CARGOS = [
   "cargo": "Comandante do 1º Comando Regional Bombeiro Militar",
   "nome": "Cel QOEM Donelson de Souza Lira",
   "tipo": "Única",
-  "tratamento": "Senhor Coronel"
+  "tratamento": "Senhor Coronel",
+  "posicao": 350
  },
  {
   "ordem": 360,
@@ -313,7 +342,8 @@ export const CARGOS = [
   "cargo": "Comandante do 2º Comando Regional Bombeiro Militar",
   "nome": "Cel QOEM Carlos Jean Vieira Benício de Sá",
   "tipo": "Única",
-  "tratamento": "Senhor Coronel"
+  "tratamento": "Senhor Coronel",
+  "posicao": 360
  },
  {
   "ordem": 370,
@@ -321,7 +351,8 @@ export const CARGOS = [
   "cargo": "Comandante do 3º Comando Regional Bombeiro Militar",
   "nome": "Cel QOEM Saulo Alves Laurentino",
   "tipo": "Única",
-  "tratamento": "Senhor Coronel"
+  "tratamento": "Senhor Coronel",
+  "posicao": 370
  },
  {
   "ordem": 380,
@@ -329,7 +360,8 @@ export const CARGOS = [
   "cargo": "Comandante do 4º Comando Regional Bombeiro Militar",
   "nome": "Cel QOEM Francisco Hermínio de Paiva Neto",
   "tipo": "Única",
-  "tratamento": "Senhor Coronel"
+  "tratamento": "Senhor Coronel",
+  "posicao": 380
  },
  {
   "ordem": 390,
@@ -337,7 +369,8 @@ export const CARGOS = [
   "cargo": "Comandante do Comando de Policiamento Regional I",
   "nome": "Cel PM Hilmário Xavier Silva",
   "tipo": "Única",
-  "tratamento": "Senhor Coronel"
+  "tratamento": "Senhor Coronel",
+  "posicao": 390
  },
  {
   "ordem": 400,
@@ -345,7 +378,8 @@ export const CARGOS = [
   "cargo": "Superintendente Regional da Polícia Civil em Campina Grande",
   "nome": "Paulo Ênio Rabelo de Vasconcelos Filho",
   "tipo": "Única",
-  "tratamento": "Senhor"
+  "tratamento": "Senhor",
+  "posicao": 400
  },
  {
   "ordem": 410,
@@ -353,7 +387,8 @@ export const CARGOS = [
   "cargo": "Coordenador(a) do Centro Integrado de Comando e Controle",
   "nome": "",
   "tipo": "Única",
-  "tratamento": "Senhor(a)"
+  "tratamento": "Senhor(a)",
+  "posicao": 410
  },
  {
   "ordem": 420,
@@ -361,7 +396,8 @@ export const CARGOS = [
   "cargo": "Oficial das Forças Armadas",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Senhor(a)"
+  "tratamento": "Senhor(a)",
+  "posicao": 420
  },
  {
   "ordem": 430,
@@ -369,7 +405,8 @@ export const CARGOS = [
   "cargo": "Oficial da Polícia Militar da Paraíba",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Senhor(a)"
+  "tratamento": "Senhor(a)",
+  "posicao": 430
  },
  {
   "ordem": 440,
@@ -377,7 +414,8 @@ export const CARGOS = [
   "cargo": "Oficial do Corpo de Bombeiros Militar da Paraíba",
   "nome": "",
   "tipo": "Várias",
-  "tratamento": "Senhor(a)"
+  "tratamento": "Senhor(a)",
+  "posicao": 440
  },
  {
   "ordem": 450,
@@ -385,7 +423,8 @@ export const CARGOS = [
   "cargo": "Comandante do Centro de Formação e Aperfeiçoamento de Praças",
   "nome": "",
   "tipo": "Única",
-  "tratamento": "Senhor(a)"
+  "tratamento": "Senhor(a)",
+  "posicao": 450
  },
  {
   "ordem": 455,
@@ -393,7 +432,8 @@ export const CARGOS = [
   "cargo": "Subcomandante do 2º Comando Regional Bombeiro Militar",
   "nome": "TC QOEM Antônio da Silveira",
   "tipo": "Única",
-  "tratamento": "Senhor Tenente-Coronel"
+  "tratamento": "Senhor Tenente-Coronel",
+  "posicao": 455
  },
  {
   "ordem": 457,
@@ -401,7 +441,8 @@ export const CARGOS = [
   "cargo": "Chefe do CSPCI do 2º Comando Regional Bombeiro Militar",
   "nome": "TC QOEM Thiago Antonio Araujo Vaz da Costa",
   "tipo": "Única",
-  "tratamento": "Senhor Tenente-Coronel"
+  "tratamento": "Senhor Tenente-Coronel",
+  "posicao": 457
  },
  {
   "ordem": 460,
@@ -409,7 +450,8 @@ export const CARGOS = [
   "cargo": "Comandante do 2º Batalhão de Bombeiro Militar",
   "nome": "Maj QOEM Luiz Geraldo Tavares de Melo Neto",
   "tipo": "Única",
-  "tratamento": "Senhor Major"
+  "tratamento": "Senhor Major",
+  "posicao": 460
  },
  {
   "ordem": 470,
@@ -417,7 +459,8 @@ export const CARGOS = [
   "cargo": "Comandante do 7º Batalhão de Bombeiro Militar",
   "nome": "Maj QOEM Mário Germano Estelita Lins",
   "tipo": "Única",
-  "tratamento": "Senhor Major"
+  "tratamento": "Senhor Major",
+  "posicao": 470
  },
  {
   "ordem": 480,
@@ -425,7 +468,8 @@ export const CARGOS = [
   "cargo": "Comandante da 7ª Companhia Independente de Bombeiro Militar",
   "nome": "Maj QOEM Kellen Sueli Barbosa Aires",
   "tipo": "Única",
-  "tratamento": "Senhora Major"
+  "tratamento": "Senhora Major",
+  "posicao": 480
  },
  {
   "ordem": 485,
@@ -433,7 +477,8 @@ export const CARGOS = [
   "cargo": "Comandante da 8ª Companhia Independente de Bombeiro Militar",
   "nome": "Cap QOEM Manoel Henriques Sobrinho Neto",
   "tipo": "Única",
-  "tratamento": "Senhor Capitão"
+  "tratamento": "Senhor Capitão",
+  "posicao": 485
  },
  {
   "ordem": 490,
@@ -441,7 +486,17 @@ export const CARGOS = [
   "cargo": "Comandante da 10ª Companhia Independente de Bombeiro Militar",
   "nome": "Maj QOEM Luã Lucas Felizardo Rodrigues",
   "tipo": "Única",
-  "tratamento": "Senhor Major"
+  "tratamento": "Senhor Major",
+  "posicao": 490
+ },
+ {
+  "ordem": 155,
+  "opcao": "Major do CBM de São Paulo (Maj Leandro da Hora)",
+  "cargo": "Major do Corpo de Bombeiros Militar do Estado de São Paulo",
+  "nome": "Maj CBMSP Leandro Viana da Hora",
+  "tipo": "Única",
+  "tratamento": "Senhor Major",
+  "posicao": 495
  },
  {
   "ordem": 510,
@@ -449,7 +504,8 @@ export const CARGOS = [
   "cargo": "Comandante da 11ª Companhia Independente de Bombeiro Militar",
   "nome": "Cap QOEM Valdir Fernandes da Silva",
   "tipo": "Única",
-  "tratamento": "Senhor Capitão"
+  "tratamento": "Senhor Capitão",
+  "posicao": 510
  },
  {
   "ordem": 520,
@@ -457,7 +513,8 @@ export const CARGOS = [
   "cargo": "Chefe da Seção Contra Incêndio do Aeroporto de Campina Grande",
   "nome": "1º Ten QOE Paulo Wescley da Silva",
   "tipo": "Única",
-  "tratamento": "Senhor Tenente"
+  "tratamento": "Senhor Tenente",
+  "posicao": 520
  },
  {
   "ordem": 530,
@@ -465,7 +522,8 @@ export const CARGOS = [
   "cargo": "Superintendente da PB Saúde",
   "nome": "Cícero Ludgero Alcindo de Melo",
   "tipo": "Única",
-  "tratamento": "Senhor"
+  "tratamento": "Senhor",
+  "posicao": 530
  },
  {
   "ordem": 540,
@@ -473,7 +531,8 @@ export const CARGOS = [
   "cargo": "Superintendente do Hospital de Trauma de Campina Grande",
   "nome": "William Silva Lucena",
   "tipo": "Única",
-  "tratamento": "Senhor"
+  "tratamento": "Senhor",
+  "posicao": 540
  },
  {
   "ordem": 900,
@@ -481,7 +540,8 @@ export const CARGOS = [
   "cargo": "Gerente Regional da CAGEPA em Campina Grande",
   "nome": "Lucílio José dos Santos",
   "tipo": "Agraciado",
-  "tratamento": "Senhor"
+  "tratamento": "Senhor",
+  "posicao": 900
  },
  {
   "ordem": 910,
@@ -489,7 +549,8 @@ export const CARGOS = [
   "cargo": "Gerente de Pagamento da Secretaria de Estado da Administração",
   "nome": "Paulo Roberto Meira",
   "tipo": "Agraciado",
-  "tratamento": "Senhor"
+  "tratamento": "Senhor",
+  "posicao": 910
  },
  {
   "ordem": 920,
@@ -497,7 +558,8 @@ export const CARGOS = [
   "cargo": "Engenheira Civil da SUPLAN",
   "nome": "Sueine Caldas da Silva",
   "tipo": "Agraciado",
-  "tratamento": "Senhora"
+  "tratamento": "Senhora",
+  "posicao": 920
  },
  {
   "ordem": 930,
@@ -505,7 +567,8 @@ export const CARGOS = [
   "cargo": "Engenheiro Civil",
   "nome": "Erveton Victor Silva de Souza",
   "tipo": "Agraciado",
-  "tratamento": "Senhor"
+  "tratamento": "Senhor",
+  "posicao": 930
  },
  {
   "ordem": 940,
@@ -513,7 +576,8 @@ export const CARGOS = [
   "cargo": "Assessor de Cerimonial do TRE-PB",
   "nome": "Lucas de Medeiros Pereira",
   "tipo": "Agraciado",
-  "tratamento": "Senhor"
+  "tratamento": "Senhor",
+  "posicao": 940
  },
  {
   "ordem": 950,
@@ -521,7 +585,8 @@ export const CARGOS = [
   "cargo": "Gerente do Garden Hotel",
   "nome": "Ricardo Cândido do Nascimento",
   "tipo": "Agraciado",
-  "tratamento": "Senhor"
+  "tratamento": "Senhor",
+  "posicao": 950
  },
  {
   "ordem": 960,
@@ -529,7 +594,8 @@ export const CARGOS = [
   "cargo": "Assessor de Eventos da SECOM-PB",
   "nome": "Eduardo Marcius Araújo de Carvalho",
   "tipo": "Agraciado",
-  "tratamento": "Senhor"
+  "tratamento": "Senhor",
+  "posicao": 960
  }
 ];
 
